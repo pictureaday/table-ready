@@ -1,4 +1,4 @@
-<!-- Table Ready — admin page | Version: 0.1.0 | Updated: 2026-12-05 17:35 EST -->
+<!-- Table Ready — admin page | Version: 0.1.1 | Updated: 2026-12-06 11:20 EST -->
 <script>
 	import { enhance } from '$app/forms';
 	let { data, form } = $props();
@@ -15,6 +15,14 @@
 		<p class="small">Email: {data.smtp ? '✓ SMTP configured' : '✗ not configured'}<br />Sign-ups: {data.registration ? 'open' : 'closed'}</p>
 	</div>
 </div>
+
+<a class="card feedback" href="/admin/feedback">
+	<h2>Feedback</h2>
+	<p>
+		<strong>{data.feedback.openReports}</strong> open problem {data.feedback.openReports === 1 ? 'report' : 'reports'} ·
+		<strong>{data.feedback.openRequests}</strong> open content {data.feedback.openRequests === 1 ? 'request' : 'requests'}
+	</p>
+</a>
 
 <div class="grid cols-2">
 	<section class="card">
@@ -71,6 +79,10 @@
 
 <style>
 	.stats { margin-bottom: 1rem; }
+	.feedback { display: block; margin-bottom: 1rem; text-decoration: none; color: inherit; }
+	.feedback:hover { border-color: var(--gold); color: inherit; }
+	.feedback h2 { margin: 0 0 0.3rem; color: var(--accent); }
+	.feedback p { margin: 0; }
 	.big { font-size: 2rem; font-family: var(--font-head); margin: 0.2rem 0 0; }
 	.small { font-size: 0.9rem; }
 	.space { margin-top: 1rem; }

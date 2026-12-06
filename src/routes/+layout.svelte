@@ -1,10 +1,11 @@
-<!-- Table Ready — root layout: header, nav, footer, progress sync | Version: 0.1.0 | Updated: 2026-12-05 16:50 EST -->
+<!-- Table Ready — root layout: header, nav, footer, progress sync | Version: 0.1.2 | Updated: 2026-12-06 11:45 EST -->
 <script>
 	import '../app.css';
 	import { browser } from '$app/environment';
 	import { page } from '$app/state';
 	import { invalidateAll } from '$app/navigation';
 	import Logo from '$lib/components/Logo.svelte';
+	import ReportProblem from '$lib/components/ReportProblem.svelte';
 	import { initProgress, guestItemsForMerge, clearGuest } from '$lib/progress.svelte.js';
 
 	let { data, children } = $props();
@@ -37,8 +38,11 @@
 	const nav = [
 		{ href: '/', label: 'Learn' },
 		{ href: '/reference', label: 'Reference' },
-		{ href: '/sims', label: 'Sims' }
+		{ href: '/sims', label: 'Sims' },
+		{ href: '/requests', label: 'Requests' }
 	];
+	// Lessons and scenarios have their own report buttons; account/admin pages don't need one.
+	const pageReport = $derived(!['/topic', '/account', '/admin', '/requests'].some((p) => page.url.pathname.startsWith(p)) && page.status < 400);
 	const active = (href) => (href === '/' ? ['/', '/tier', '/topic'].some((p) => (p === '/' ? page.url.pathname === '/' : page.url.pathname.startsWith(p))) : page.url.pathname.startsWith(href));
 </script>
 
@@ -68,6 +72,11 @@
 </main>
 
 <footer class="container foot">
+	{#if pageReport}
+		{#key page.url.pathname}
+			<ReportProblem kind="page" targetId={page.url.pathname} label="Report a problem with this page" />
+		{/key}
+	{/if}
 	<p>
 		<strong>Table Ready</strong> teaches the fifth edition (2024) core rules in its own words. It's compatible with fifth
 		edition and isn't affiliated with or endorsed by Wizards of the Coast. <a href="/about">About &amp; credits</a>
@@ -87,5 +96,9 @@
 	nav a.signin { border: 1px solid var(--accent); color: var(--accent); }
 	main { padding-top: 1rem; padding-bottom: 2rem; min-height: 70vh; }
 	.foot { border-top: 1px solid var(--line); padding-top: 1rem; padding-bottom: 2rem; color: var(--muted); font-size: 0.88rem; }
-	@media (max-width: 560px) { .bar { padding-top: 0.4rem; padding-bottom: 0.4rem; } nav { width: 100%; } }
+	@media (max-width: 560px) {
+		.bar { padding-top: 0.4rem; padding-bottom: 0.4rem; }
+		nav { width: 100%; gap: 0; justify-content: space-between; }
+		nav a { padding: 0.45rem 0.4rem; font-size: 0.95rem; }
+	}
 </style>

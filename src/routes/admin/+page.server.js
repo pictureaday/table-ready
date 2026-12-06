@@ -1,5 +1,5 @@
 // Table Ready — admin: user help (temporary passwords, deletion) and content review status
-// Version: 0.1.0 | Updated: 2026-12-05 17:35 EST
+// Version: 0.1.1 | Updated: 2026-12-06 11:20 EST
 import { error, fail } from '@sveltejs/kit';
 import { randomBytes } from 'node:crypto';
 import { db } from '$lib/server/db.js';
@@ -7,6 +7,7 @@ import { findUserByEmail, setPassword, deleteUser, normalizeEmail } from '$lib/s
 import { getContent } from '$lib/server/content.js';
 import { smtpEnabled, config } from '$lib/server/config.js';
 import { str } from '$lib/server/forms.js';
+import { feedbackCounts } from '$lib/server/feedback.js';
 
 function requireAdmin(locals) {
 	if (!locals.user?.isAdmin) error(404, 'Not found');
@@ -35,7 +36,7 @@ export async function load({ locals, setHeaders }) {
 		})
 	}));
 	const refs = { total: content.reference.length, checked: content.reference.filter((r) => r.status === 'checked').length };
-	return { users, week, review, refs, smtp: smtpEnabled(), registration: config.allowRegistration };
+	return { users, week, review, refs, feedback: await feedbackCounts(), smtp: smtpEnabled(), registration: config.allowRegistration };
 }
 
 export const actions = {

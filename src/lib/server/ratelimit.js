@@ -1,5 +1,5 @@
 // Table Ready — simple in-memory sliding-window rate limiter (single app container)
-// Version: 0.1.0 | Updated: 2026-12-05 14:20 EST
+// Version: 0.1.1 | Updated: 2026-12-06 11:00 EST
 
 const buckets = new Map();
 
@@ -44,5 +44,8 @@ export const LIMITS = {
 	registerIp: [5, 60 * 60_000],
 	forgotIp: [5, 60 * 60_000],
 	forgotEmail: [3, 60 * 60_000],
-	progressIp: [600, 60_000]
+	progressIp: [600, 60_000],
+	reportUser: [20, 60 * 60_000],
+	requestUser: [5, 24 * 60 * 60_000],
+	voteUser: [120, 60_000]
 };

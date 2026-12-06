@@ -1,6 +1,7 @@
-<!-- Table Ready — lesson page | Version: 0.1.0 | Updated: 2026-12-05 17:00 EST -->
+<!-- Table Ready — lesson page | Version: 0.1.1 | Updated: 2026-12-06 11:10 EST -->
 <script>
 	import { record, done } from '$lib/progress.svelte.js';
+	import ReportProblem from '$lib/components/ReportProblem.svelte';
 	let { data } = $props();
 	const t = $derived(data.topic);
 	const read = $derived(done(`lesson:${t.id}`));
@@ -17,6 +18,9 @@
 	<article class="card prose">
 		{@html t.html}
 	</article>
+	{#key t.id}
+		<ReportProblem kind="lesson" targetId={t.id} label="Report a problem with this lesson" />
+	{/key}
 
 	{#if data.refs.length}
 		<p class="small muted refs">

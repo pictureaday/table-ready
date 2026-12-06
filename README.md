@@ -1,6 +1,6 @@
 # Table Ready
 
-<!-- Version: 0.1.4 | Updated: 2026-12-06 10:30 EST -->
+<!-- Version: 0.1.5 | Updated: 2026-12-06 11:55 EST -->
 
 A web app that teaches players the fifth edition (2024) tabletop RPG rules in four tiers:
 
@@ -14,6 +14,8 @@ A web app that teaches players the fifth edition (2024) tabletop RPG rules in fo
 Every topic has a short **lesson** and **scenarios**. A scenario describes what's happening, shows a small character card, and then asks you what you do on your turn. There's also a searchable **quick reference** (96 entries) and four **sims**: a dice roller, a turn planner, death saves and a Concentration check.
 
 People can use it as a **guest**, with progress kept in browser storage and a clear warning about what that means, or with an **account**, which syncs progress across devices. When a guest creates an account or signs in, their browser progress moves into the account.
+
+Signed-in users can **report a problem** with any lesson, scenario or page. Reports are private, and admins triage them at **Admin → Feedback**. Anyone can browse the public **content requests** board at `/requests`. Signed-in users can suggest new content and vote on what they want next.
 
 ---
 
@@ -102,11 +104,16 @@ To apply content edits, either rebuild (`docker compose up -d --build`) or uncom
 
 Spells are described generically ("a 1st-level Bonus Action spell"), never by name, so the scenarios teach casting rules, not spell lists.
 
+### Problem reports and content requests
+
+- **Reports:** each lesson and scenario has a "Report a problem" link, and so does the footer of most other pages. Only signed-in users can send one. Reports are private, and **Admin → Feedback** lists them with a link to the item and the content file to edit. Mark each one resolved or dismissed, with an optional private note. A user's reports are deleted along with their account.
+- **Requests:** `/requests` is public. Signed-in users suggest content (their name and email aren't shown) and vote (one vote per person, click again to remove it). The author's vote is added automatically. In **Admin → Feedback** you set a status: Open, Planned, Done, Declined, or Hidden (for spam or duplicates). You can also add a public note. Voting is only open on Open and Planned requests. If an author deletes their account, their request stays so other people's votes aren't lost.
+
 ## 5. Security notes
 
 - **Passwords:** Argon2id (19 MiB memory, 2 passes), a unique random salt per password, plus a server-side pepper. A leaked database alone can't be used to test password guesses. Minimum length is 12. Common, padded-common and (with `HIBP_CHECK=true`) known-breached passwords are rejected. The breach check sends only the first 5 characters of a SHA-1 hash.
 - **Sessions:** random 256-bit tokens in an `HttpOnly`, `SameSite=Lax` cookie, marked `Secure` whenever `ORIGIN` is https. Only a SHA-256 hash of each token is stored. Changing or resetting a password signs out every device.
-- **Abuse protection:** rate limits on sign-in (per IP and per account), sign-up, password reset and progress saving. Sign-up also has a hidden spam trap field. Logins with unknown emails take as long as real ones, and the reset form gives the same answer either way.
+- **Abuse protection:** rate limits on sign-in (per IP and per account), sign-up, password reset, progress saving, problem reports (20 per hour per user), content requests (5 per day per user) and votes. Sign-up also has a hidden spam trap field. Logins with unknown emails take as long as real ones, and the reset form gives the same answer either way.
 - **Requests:** cross-site form and API posts are rejected. A strict Content Security Policy is applied (no third-party scripts, fonts or trackers), along with `X-Frame-Options: DENY`, `nosniff` and a strict referrer policy.
 - Set `ALLOW_REGISTRATION=false` to close sign-ups.
 

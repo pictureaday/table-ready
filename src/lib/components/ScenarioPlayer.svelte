@@ -1,7 +1,8 @@
-<!-- Table Ready — scenario player: situation → your turn → feedback | Version: 0.1.0 | Updated: 2026-12-05 16:45 EST -->
+<!-- Table Ready — scenario player: situation → your turn → feedback | Version: 0.1.1 | Updated: 2026-12-06 11:10 EST -->
 <script>
 	import { grade, isAnswerReady } from '$lib/grading.js';
 	import { record } from '$lib/progress.svelte.js';
+	import ReportProblem from './ReportProblem.svelte';
 
 	/** @type {{ scenarios: any[], refTerms?: Record<string,string>, onDone?: (score:{right:number,total:number,missed:string[]}) => void }} */
 	let { scenarios, refTerms = {}, onDone } = $props();
@@ -180,6 +181,9 @@
 				<button class="btn" onclick={next}>{index + 1 < scenarios.length ? 'Next scenario →' : 'See results'}</button>
 			</div>
 		{/if}
+		{#key s.id}
+			<ReportProblem kind="scenario" targetId={s.id} label="Report a problem with this scenario" />
+		{/key}
 	</div>
 {/if}
 
