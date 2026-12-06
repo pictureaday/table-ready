@@ -1,6 +1,8 @@
 # Table Ready
 
-<!-- Version: 0.1.5 | Updated: 2026-12-06 11:55 EST -->
+<!-- Version: 0.1.7 | Updated: 2026-12-06 12:50 EST -->
+
+> 🤖 **Built with Claude.** This application, including its code and lesson content, was written with [Claude](https://claude.com/claude-code), Anthropic's AI assistant, and is reviewed by the project owner.
 
 A web app that teaches players the fifth edition (2024) tabletop RPG rules in four tiers:
 
@@ -16,6 +18,20 @@ Every topic has a short **lesson** and **scenarios**. A scenario describes what'
 People can use it as a **guest**, with progress kept in browser storage and a clear warning about what that means, or with an **account**, which syncs progress across devices. When a guest creates an account or signs in, their browser progress moves into the account.
 
 Signed-in users can **report a problem** with any lesson, scenario or page. Reports are private, and admins triage them at **Admin → Feedback**. Anyone can browse the public **content requests** board at `/requests`. Signed-in users can suggest new content and vote on what they want next.
+
+### How your password is protected
+
+Many people reuse passwords across sites. So even for a small study app, the goal is that a stolen database never reveals anyone's password. Here's how:
+
+- **Your password is never stored.** Table Ready keeps only a one-way *hash*: a scrambled fingerprint that can check a password but can't be turned back into it.
+- **The hash is deliberately slow and memory-hungry.** It uses **Argon2id**, the algorithm recommended by OWASP and winner of the Password Hashing Competition, with OWASP's recommended settings (19 MiB of memory, 2 passes). A normal sign-in hardly notices, but an attacker trying billions of guesses on graphics cards or custom chips would be slowed to a crawl.
+- **Every password gets its own random salt.** Two people with the same password end up with completely different hashes, so precomputed "rainbow tables" are useless. Each account would have to be attacked separately.
+- **A secret "pepper" is mixed in.** A server-side key (`PASSWORD_PEPPER`) goes into every hash. It lives in the server's settings, not in the database. Someone who steals only the database can't even begin to test guesses without it.
+- **Weak passwords are turned away.** Passwords need at least 12 characters and can't contain your email name. The 10,000 most common passwords are rejected, including padded and doubled versions like `password1234`. Optionally, passwords seen in known data breaches are rejected too, using Have I Been Pwned's k-anonymity check. Only the first 5 characters of a hash are sent, so your password never leaves the server.
+- **Guessing online is slowed down too.** Sign-in attempts are rate-limited per network address and per account. A sign-in with an unknown email takes as long as one with a real email, so attackers can't use timing to find out who has an account.
+- **Changing or resetting your password signs you out everywhere.** Any session someone else might have is ended.
+
+The technical details are in [Security notes](#5-security-notes) below.
 
 ---
 
