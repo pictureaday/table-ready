@@ -1,6 +1,6 @@
 # CLAUDE.md: Table Ready project handoff
 
-<!-- Version: 0.2.0 | Updated: 2026-12-06 10:30 EST -->
+<!-- Version: 0.3.1 | Updated: 2026-12-06 12:25 EST -->
 
 This file brings a new Claude Code session up to speed on this project. It was written at the end of the chat where the app was planned and built. Read it fully before making changes.
 
@@ -39,7 +39,7 @@ There are 29 lessons, 126 scenarios and 96 reference entries in total. **All con
 - **SvelteKit 2.70 / Svelte 5 (runes), plain JavaScript**, with `adapter-node`. SvelteKit 3 was skipped on purpose because it came out after the original assistant's knowledge cutoff. Upgrade only deliberately.
 - **Node 22**, **Postgres 16** using `postgres` (porsager) with raw SQL migrations in `migrations/`, applied automatically at startup under an advisory lock.
 - `@node-rs/argon2`, `nodemailer`, `zod@3`, `yaml`, `marked`, and `@fontsource` (self-hosted fonts, no CDNs because of the strict CSP).
-- Tests use `vitest` (18 unit tests in `tests/`).
+- Tests use `vitest` (27 unit tests in `tests/`).
 
 ## Layout
 
@@ -50,6 +50,7 @@ content/                      ← all learning content (files, never DB)
   tierN/<topic>.md            lesson: frontmatter (id,title,tier,summary,status) + Markdown
   tierN/<topic>.scenarios.yaml
 migrations/001_init.sql       users, sessions, auth_tokens, progress
+migrations/002_feedback.sql   reports, content_requests, request_votes
 scripts/content-check.js      validate content + review counts   (npm run content:check)
 scripts/content-review.js     render content+answers to one HTML (npm run content:review -- --tier 1 | --drafts)
 scripts/admin.js              list-users | reset-password EMAIL | delete-user EMAIL
@@ -61,7 +62,8 @@ src/lib/progress-merge.js     merge rule (max counts, OR completed, newest lastC
 src/lib/server/               config, db, password, auth (users/sessions/tokens), ratelimit, email, progress, content, forms
 src/lib/components/           ScenarioPlayer, PracticeSession, GuestBanner, ProgressBar, Logo, TierArt
 src/routes/                   / , tier/[n], tier/[n]/review, topic/[id], topic/[id]/practice, reference, sims/{dice,turn,death-saves,concentration},
-                              account/{login,register,forgot,reset,verify}, account (settings), admin, about, api/progress(+/merge), healthz
+                              account/{login,register,forgot,reset,verify}, account (settings), admin, admin/feedback, requests, about,
+                              api/progress(+/merge), api/reports, healthz
 Dockerfile, docker-compose.yml (single file; host port APP_PORT=3050, optional NPM-network lines commented), .env.example, README.md
 ```
 
@@ -88,13 +90,15 @@ Dockerfile, docker-compose.yml (single file; host port APP_PORT=3050, optional N
 - **Client IP** comes from `locals.ip`, set in hooks using `TRUST_PROXY_HOPS` (1 for NPM) from `X-Forwarded-For`, falling back to the socket address. **Don't use adapter-node's `ADDRESS_HEADER`.** It made requests without the header crash, which was a real bug that was fixed.
 - **Cross-site requests:** SvelteKit's `checkOrigin` covers form actions. `/api/*` POSTs require an `Origin` header matching the site's own origin.
 - **CSP** is in `svelte.config.js` (self-only, nonces for scripts, `unsafe-inline` for styles only), plus `X-Frame-Options`, `nosniff` and a referrer policy.
-- **Admin access** comes from the `ADMIN_EMAILS` environment variable. `/admin` returns 404 for anyone else. The Admin page offers temporary passwords, account deletion and a content-review table.
+- **Admin access** comes from the `ADMIN_EMAILS` environment variable. `/admin` and `/admin/feedback` return 404 for anyone else. The Admin page offers temporary passwords, account deletion, a content-review table and a link to Feedback.
+- **Feedback (added 2026-12-06):** rules live in `src/lib/feedback-rules.js` (pure, unit-tested) and queries in `src/lib/server/feedback.js`. Reports go through `POST /api/reports` (JSON, sign-in required, origin-checked). Requests and votes use form actions on `/requests`. Reports are private. The public requests list never includes author emails or hidden requests. Page-report paths are restricted to same-site paths with no `//` or `..`, because the admin page links to them. User text is always rendered as plain text, never `{@html}`.
 
 ## Implementation notes and gotchas
 
 - `progress` is a module-level `$state`. **Only touch it in the browser**: `initProgress` runs in a root-layout `$effect`. Mutating it during server rendering would leak one user's data to others. As a result, progress bars fill in after hydration.
 - In Svelte 5, an input using `value={…}` gets reset when another field in the same template updates. Account forms use `let email = $derived(form?.email ?? '')` with `bind:value`. Keep that pattern for any new forms.
 - The ScenarioPlayer shuffles options deterministically, seeded by scenario id, to avoid hydration mismatches.
+- **Tier pages** collapse finished topics (100%) into a one-line `<details>` row and show a Resume button from `resumeTarget()` in `progress.svelte.js`. Both appear only after hydration (`progress.ready`). Resume goes to the first unfinished topic's lesson, or to `/topic/<id>/practice?resume`. With `?resume`, the practice page takes a **one-time snapshot** of the unanswered scenarios. Don't make that list reactive: it would shrink as you answer and restart the session.
 - `src/lib/server/*` reads `process.env`, not `$env`, so `scripts/*.js` can import it inside the container.
 - `.dockerignore` excludes only `content-review.html`, not `*.html`, because `src/app.html` is needed.
 
@@ -102,7 +106,8 @@ Dockerfile, docker-compose.yml (single file; host port APP_PORT=3050, optional N
 
 - Built and run against a real Postgres 16, as a non-root user, using the same file layout as the Docker image.
 - Playwright end-to-end tests at phone and desktop sizes, in light and dark mode. They covered: guest progress, guest-to-account merge, cookie flags, a cross-origin `/api` POST returning 403, rate limiting, sign-in and sign-out, admin temporary passwords, a two-spell-slot conflict, the sims, and the full SMTP flow (verify, reset, reused token rejected) against a local mail catcher.
-- `svelte-check` reports 0 errors and 0 warnings, `vitest` passes 18/18, and `docker compose config` validates for both compose files.
+- `svelte-check` reports 0 errors and 0 warnings, `vitest` passes 27/27, and `docker compose config` validates.
+- The feedback feature (2026-12-06) was tested end to end against a throwaway stack: curl checks of auth, origin checks, validation, votes, admin statuses and account deletion, plus Playwright at desktop/light and phone/dark.
 - **Not verified:** an actual `docker compose build`, because the original workspace couldn't reach Docker Hub. Run it first.
 
 ## Open items and good next steps
@@ -117,7 +122,7 @@ Dockerfile, docker-compose.yml (single file; host port APP_PORT=3050, optional N
    - Stabilizing with the Help action.
    - Not stating Speed effects for Stunned.
 3. **Ideas the owner mentioned or deferred:** class-specific paths, a grid-map combat sim, and SMTP once it's set up.
-4. **Possible polish:** spaced-repetition review of missed scenarios, an "I spotted an error" button for content feedback, and moving rate limits to Postgres.
+4. **Possible polish:** spaced-repetition review of missed scenarios, moving rate limits to Postgres, letting users see the status of their own reports, and emailing admins about new reports now that SMTP works.
 
 ## Working with the owner
 

@@ -1,5 +1,5 @@
 // Table Ready — client-side progress store (guest = browser storage, account = server)
-// Version: 0.1.0 | Updated: 2026-12-05 16:35 EST
+// Version: 0.1.1 | Updated: 2026-12-06 12:10 EST
 import { mergeRecord } from './progress-merge.js';
 
 export const GUEST_KEY = 'tr_progress_v1';
@@ -95,6 +95,23 @@ export function tierStats(topics) {
 		have += (done(`lesson:${t.lessonId}`) ? 1 : 0) + t.scenarioIds.filter((s) => done(`scenario:${s}`)).length;
 	}
 	return { have, total, pct: total ? Math.round((have / total) * 100) : 0 };
+}
+
+/**
+ * Where "Resume" should take you in a tier: the first unfinished topic's lesson if it's unread,
+ * otherwise that topic's practice limited to scenarios not yet answered correctly.
+ * Returns null when every topic in the tier is complete.
+ * @param {{n:number, topics:{id:string,title:string,lessonId:string,scenarioIds:string[]}[]}} tier
+ */
+export function resumeTarget(tier) {
+	const stats = tierStats(tier.topics);
+	const t = tier.topics.find((x) => topicStats(x).pct < 100);
+	if (!t) return null;
+	const started = stats.have > 0;
+	if (!done(`lesson:${t.lessonId}`) || !t.scenarioIds.length) {
+		return { href: `/topic/${t.id}`, label: started ? 'Resume' : 'Start tier', detail: `Read: ${t.title}`, started };
+	}
+	return { href: `/topic/${t.id}/practice?resume`, label: started ? 'Resume' : 'Start tier', detail: `Practice: ${t.title}`, started };
 }
 
 export { mergeRecord };
