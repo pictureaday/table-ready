@@ -1,0 +1,97 @@
+# Table Ready — scenarios: Vision, Light and Unseen Combat
+# Version: 0.1.0 | Updated: 2026-12-05 15:50 EST
+topic: vision-and-light
+scenarios:
+  - id: vis-darkvision
+    status: draft
+    title: Darkvision in the deep
+    situation: >-
+      Your dwarf has Darkvision (60 feet). The tunnel ahead is in total darkness, with no light
+      at all. You search for tracks 20 feet ahead.
+    card:
+      - { label: Senses, value: Darkvision 60 ft }
+      - { label: Light, value: Darkness }
+    type: single
+    prompt: How do you make the Wisdom (Perception) check?
+    options:
+      - id: dis
+        text: With Disadvantage
+        correct: true
+        why: Darkvision treats darkness as dim light, which is Lightly Obscured, so sight-based Perception has Disadvantage.
+      - id: normal
+        text: Normally. Darkvision lets you see perfectly.
+        correct: false
+        why: In darkness, Darkvision only gives you dim-light vision.
+      - id: cannot
+        text: You can't see, so you fail automatically.
+        correct: false
+        why: You can see, just as if it were dim light.
+    takeaway: Darkvision in darkness = dim light = Disadvantage on sight-based Perception.
+    refs: [darkvision, obscured]
+
+  - id: vis-both-blind
+    status: draft
+    title: Fighting in magical darkness
+    situation: >-
+      You and a cultist are both inside magical darkness. Neither of you has Blindsight or
+      Truesight, and you both know roughly where the other is.
+    type: single
+    prompt: How do your attacks against each other work?
+    options:
+      - id: normal
+        text: Normal rolls. Each side has Advantage and Disadvantage, which cancel.
+        correct: true
+        why: Attacking an unseen target gives Disadvantage, and being unseen gives Advantage. Both apply, so they cancel.
+      - id: both-dis
+        text: Both of you have Disadvantage.
+        correct: false
+        why: Each attacker is also unseen by its target, which grants Advantage. They cancel.
+      - id: cant
+        text: Neither of you can attack.
+        correct: false
+        why: You can attack a space you think a creature is in.
+    takeaway: When neither side can see the other, attacks are normal rolls.
+    refs: [unseen-attackers]
+
+  - id: vis-truesight
+    status: draft
+    title: The invisible assassin
+    situation: >-
+      An Invisible assassin attacks a monster that has Truesight (60 feet) and is standing 10 feet away.
+    type: single
+    prompt: Does the assassin get Advantage from being Invisible?
+    options:
+      - id: no
+        text: No. Truesight sees Invisible creatures, so the benefit doesn't apply.
+        correct: true
+        why: Invisible doesn't help against a creature that can see you.
+      - id: yes
+        text: Yes. Invisible always grants Advantage.
+        correct: false
+        why: Only against creatures that can't see you.
+    takeaway: Truesight cancels the Invisible condition's benefits within its range.
+    refs: [truesight, invisible]
+
+  - id: vis-hidden-attack
+    status: draft
+    title: Shooting from the shadows
+    situation: >-
+      You successfully Hid behind a crate (you have the Invisible condition from Hiding). You
+      fire your crossbow at a guard and miss.
+    type: single
+    prompt: Are you still hidden?
+    options:
+      - id: no
+        text: No. Making an attack roll ends the Invisible condition from Hiding.
+        correct: true
+        why: Attacking ends it, hit or miss.
+      - id: yes-miss
+        text: Yes, because you missed.
+        correct: false
+        why: It ends when you make the attack roll, whatever the result.
+      - id: check
+        text: Only if the guard succeeds on a Perception check
+        correct: false
+        why: It ends automatically when you attack.
+    takeaway: Attacking from hiding reveals you, even if you miss.
+    refs: [hide, unseen-attackers]

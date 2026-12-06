@@ -1,0 +1,108 @@
+# Table Ready — scenarios: How a Game Goes
+# Version: 0.1.0 | Updated: 2026-12-06 10:05 EST
+topic: how-play-works
+scenarios:
+  - id: b-play-locked-door
+    status: draft
+    title: The locked door
+    situation: >-
+      Your group reaches a heavy wooden door. The DM says, "It's locked." You'd like to get through it.
+    card:
+      - { label: Character, value: "Fighter, level 1" }
+    type: single
+    prompt: What's the best thing to say?
+    options:
+      - id: describe
+        text: '"I try to force the door open with my shoulder."'
+        correct: true
+        why: Describe what your character does. The DM then tells you whether to roll and what to roll.
+      - id: roll-first
+        text: Roll a d20 right away and announce the number
+        correct: false
+        why: Only roll when the DM asks. The DM needs to know what you're trying first, because that decides what you roll.
+      - id: rule-name
+        text: '"I use the door-opening rule."'
+        correct: false
+        why: You don't need to name a rule. Say what your character does and the DM handles the rules.
+      - id: wait
+        text: Say nothing and wait for the DM to open it
+        correct: false
+        why: The DM won't decide for your character. Tell the DM what you want to do.
+    takeaway: Say what your character does. The DM tells you if and what to roll.
+    refs: [dungeon-master]
+
+  - id: b-play-easy-task
+    status: draft
+    title: An open door
+    situation: >-
+      The door to the next room is wide open and there's nothing dangerous nearby. You say, "I walk
+      through the doorway."
+    type: single
+    prompt: Do you need to roll?
+    options:
+      - id: no-roll
+        text: No. It just happens.
+        correct: true
+        why: There's no roll when the outcome isn't in doubt. The DM just tells you what you find.
+      - id: d20
+        text: Yes, roll a d20 to see if you make it
+        correct: false
+        why: Rolls are only for uncertain things. Walking through an open doorway always works.
+      - id: dex
+        text: Yes, a Dexterity check, because you're moving
+        correct: false
+        why: Moving through an open doorway is easy. The DM only asks for a roll when the outcome is uncertain.
+    takeaway: You only roll when the outcome is uncertain and the DM asks.
+    refs: [dungeon-master]
+
+  - id: b-play-dm-decides
+    status: draft
+    title: Who decides?
+    situation: >-
+      You aren't sure how a rule works. Another player says one thing and you remember it a different
+      way. The DM listens and makes a call.
+    type: single
+    prompt: Whose ruling does the table use?
+    options:
+      - id: dm
+        text: The DM's
+        correct: true
+        why: The DM has the final say on how the rules apply at the table. You can look it up together after the session.
+      - id: loudest
+        text: Whoever is most sure
+        correct: false
+        why: Being sure doesn't settle it. The DM decides so the game can keep moving.
+      - id: vote
+        text: The players vote
+        correct: false
+        why: Groups can talk it over, but the DM makes the final call.
+    takeaway: The DM makes the final call. Check the rule later if you're curious.
+    refs: [dungeon-master]
+
+  - id: b-play-what-you-control
+    status: draft
+    title: What do you control?
+    situation: >-
+      You're playing an elf ranger. A shopkeeper is haggling with your group, and the dragon in the
+      story is somewhere far away.
+    type: multi
+    prompt: Which of these do YOU decide? Choose all that apply.
+    options:
+      - id: my-words
+        text: What your ranger says to the shopkeeper
+        correct: true
+        why: You decide everything your own character says and does.
+      - id: my-choice
+        text: Whether your ranger buys the rope
+        correct: true
+        why: Your character's choices are yours.
+      - id: shopkeeper
+        text: What the shopkeeper says back
+        correct: false
+        why: The DM plays every character who isn't a player's character, including the shopkeeper.
+      - id: dragon
+        text: What the dragon is doing right now
+        correct: false
+        why: The DM runs the world and the monsters in it.
+    takeaway: You play your character. The DM plays everyone and everything else.
+    refs: [dungeon-master]

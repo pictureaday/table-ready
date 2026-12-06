@@ -1,0 +1,179 @@
+# Table Ready — scenarios: Conditions
+# Version: 0.1.0 | Updated: 2026-12-05 15:20 EST
+topic: conditions
+scenarios:
+  - id: cond-prone-attacks
+    status: draft
+    title: Knocked flat
+    situation: >-
+      A troll's swipe knocks you Prone. Three enemies are about to attack you: an orc right next
+      to you with an axe, a goblin 20 feet away throwing a spear, and an archer 40 feet away.
+    card:
+      - { label: Condition, value: Prone }
+    type: multi
+    prompt: Which of these attacks have Advantage against you? Choose all that apply.
+    options:
+      - id: orc
+        text: The orc's axe (within 5 feet)
+        correct: true
+        why: Attacks against a Prone creature from within 5 feet have Advantage.
+      - id: goblin
+        text: The goblin's thrown spear (20 feet)
+        correct: false
+        why: From more than 5 feet away, attacks against a Prone creature have Disadvantage.
+      - id: archer
+        text: The archer's arrow (40 feet)
+        correct: false
+        why: Ranged attacks from farther than 5 feet have Disadvantage against Prone targets.
+    takeaway: Prone = Advantage for attackers within 5 feet, Disadvantage for everyone farther away.
+    refs: [prone]
+
+  - id: cond-prone-stand
+    status: draft
+    title: Getting up
+    situation: >-
+      You start your turn Prone. A cultist is 15 feet away. Your Speed is 30 feet.
+    card:
+      - { label: Condition, value: Prone }
+      - { label: Speed, value: 30 ft }
+    type: turn
+    prompt: Build your turn.
+    slots:
+      - name: Movement
+        options:
+          - id: stand-move
+            text: Stand up (15 ft), then move 15 ft to the cultist
+            legal: true
+            why: Standing costs half your Speed (15 feet), leaving exactly 15 feet.
+          - id: stand-free
+            text: Stand up for free, then move 30 ft
+            legal: false
+            why: Standing up costs half your Speed.
+          - id: stand-dash-free
+            text: Stand up (15 ft) and move 30 ft without Dashing
+            legal: false
+            why: That's 45 feet of movement, more than your Speed.
+      - name: Action
+        options:
+          - id: attack
+            text: Attack the cultist
+            legal: true
+            why: You're standing now, so there's no Prone penalty.
+          - id: attack-adv
+            text: Attack with Advantage because the cultist is surprised you stood up
+            legal: false
+            why: Standing up doesn't grant Advantage.
+    takeaway: Standing from Prone costs half your Speed.
+    refs: [prone, movement]
+
+  - id: cond-frightened
+    status: draft
+    title: Dragonfear
+    situation: >-
+      A young dragon has Frightened you, and it's perched in plain view across the cavern.
+      A kobold is right next to you.
+    card:
+      - { label: Condition, value: Frightened (dragon in sight) }
+    type: single
+    prompt: You attack the kobold. How do you roll?
+    options:
+      - id: dis
+        text: With Disadvantage
+        correct: true
+        why: While the source of your fear is in sight, all your attack rolls and ability checks have Disadvantage, whoever the target is.
+      - id: normal
+        text: Normally, because Frightened only affects attacks against the dragon
+        correct: false
+        why: Frightened affects all your attack rolls while the source is in your line of sight.
+      - id: cannot
+        text: You can't attack while Frightened
+        correct: false
+        why: You can attack. You just roll with Disadvantage and can't willingly move closer to the dragon.
+    takeaway: Frightened = Disadvantage on checks and attacks while the source is in sight, and you can't approach it.
+    refs: [frightened]
+
+  - id: cond-grappled-attack
+    status: draft
+    title: In the ogre's grip
+    situation: >-
+      An ogre has Grappled you. A cultist is also standing next to you, and you have your shortsword.
+    card:
+      - { label: Condition, value: Grappled (by the ogre) }
+    type: multi
+    prompt: Which of these statements are true? Choose all that apply.
+    options:
+      - id: speed0
+        text: Your Speed is 0.
+        correct: true
+        why: Grappled sets your Speed to 0.
+      - id: cultist-dis
+        text: Attacking the cultist has Disadvantage.
+        correct: true
+        why: Grappled gives you Disadvantage on attacks against anyone other than the grappler.
+      - id: ogre-dis
+        text: Attacking the ogre has Disadvantage.
+        correct: false
+        why: You attack the grappler normally.
+      - id: no-actions
+        text: You can't take actions.
+        correct: false
+        why: Grappled doesn't stop actions. You can attack or try to escape.
+    takeaway: Grappled = Speed 0, and Disadvantage attacking anyone but the grappler.
+    refs: [grappled]
+
+  - id: cond-incapacitated
+    status: draft
+    title: Stunned mid-spell
+    situation: >-
+      You're concentrating on a spell when a monk's strike leaves you Stunned.
+    card:
+      - { label: Concentrating, value: "Yes" }
+      - { label: Condition, value: Stunned }
+    type: multi
+    prompt: What happens? Choose all that apply.
+    options:
+      - id: conc
+        text: Your Concentration ends.
+        correct: true
+        why: Stunned includes Incapacitated, and being Incapacitated breaks Concentration.
+      - id: no-reaction
+        text: You can't take Reactions, like an Opportunity Attack.
+        correct: true
+        why: Incapacitated creatures can't take actions, Bonus Actions or Reactions.
+      - id: auto-fail
+        text: You automatically fail Strength and Dexterity saving throws.
+        correct: true
+        why: That's part of the Stunned condition.
+      - id: all-crit
+        text: Every hit against you is a Critical Hit.
+        correct: false
+        why: That's Paralyzed and Unconscious (within 5 feet), not Stunned. Attacks against you just have Advantage.
+    takeaway: Stunned = Incapacitated (no actions or Reactions, Concentration broken), auto-fail Str/Dex saves, attacks against you have Advantage.
+    refs: [incapacitated, stunned, concentration-rule]
+
+  - id: cond-unconscious
+    status: draft
+    title: The sleeping guard
+    situation: >-
+      A guard holding a spear has been knocked Unconscious by a spell. You're standing next to him.
+    type: multi
+    prompt: Which are true about the guard? Choose all that apply.
+    options:
+      - id: prone
+        text: He's Prone and has dropped his spear.
+        correct: true
+        why: Unconscious creatures drop what they're holding and fall Prone.
+      - id: crit
+        text: If your melee attack hits him from within 5 feet, it's a Critical Hit.
+        correct: true
+        why: Hits from within 5 feet against an Unconscious creature are Critical Hits.
+      - id: dex-save
+        text: He automatically fails Dexterity saving throws.
+        correct: true
+        why: Unconscious creatures automatically fail Strength and Dexterity saves.
+      - id: resist
+        text: He has Resistance to all damage.
+        correct: false
+        why: That's Petrified, not Unconscious.
+    takeaway: Unconscious = Incapacitated + Prone + drops items + auto-fail Str/Dex saves + nearby hits are Critical Hits.
+    refs: [unconscious]

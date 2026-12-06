@@ -1,0 +1,703 @@
+# Table Ready — quick reference entries (searchable)
+# Version: 0.1.1 | Updated: 2026-12-06 09:45 EST
+# Each entry: id, term, aliases (extra search words), tier, topic (lesson id), status, text (Markdown).
+entries:
+  # ---------------- Tier 1: First Steps ----------------
+  - id: dungeon-master
+    term: Dungeon Master (DM)
+    aliases: [DM, GM, game master, referee]
+    tier: 1
+    topic: how-play-works
+    status: draft
+    text: The player who describes the world, runs the monsters and other characters, and decides how the rules apply. The DM has the final say and tells you when to roll.
+  - id: dice-notation
+    term: Dice Notation
+    aliases: [d20, d6, d8, 2d6, dice, NdX]
+    tier: 1
+    topic: dice-basics
+    status: draft
+    text: "\"2d6 + 3\" means roll two six-sided dice, add them together, then add 3. The number before the d is how many dice and the number after it is how many sides."
+  - id: percentile-dice
+    term: Percentile Dice (d100)
+    aliases: [d100, percent, d%]
+    tier: 1
+    topic: dice-basics
+    status: draft
+    text: Roll two d10s, one for the tens and one for the ones. A 4 and a 7 is 47. Both 0 is 100.
+  - id: meet-or-beat
+    term: Meet or Beat
+    aliases: [ties, tie, success, target number]
+    tier: 1
+    topic: basic-ability-check
+    status: draft
+    text: Roll a d20, add your bonus, and compare to the target number (DC or AC). Equal to it or higher succeeds. Ties go to the roller.
+  - id: ability-score
+    term: Ability Scores
+    aliases: [STR, DEX, CON, INT, WIS, CHA, strength, dexterity, constitution, intelligence, wisdom, charisma, stats]
+    tier: 1
+    topic: character-sheet-basics
+    status: draft
+    text: "Six abilities: Strength, Dexterity, Constitution, Intelligence, Wisdom and Charisma. Each has a score (like 16) and a modifier (like +3). You add the modifier to rolls, never the score."
+  - id: armor-class
+    term: Armor Class (AC)
+    aliases: [AC, armor, defense]
+    tier: 1
+    topic: character-sheet-basics
+    status: draft
+    text: How hard a creature is to hit. An attack roll total that equals or beats the target's AC hits. When you're attacked, the DM rolls against your AC.
+  - id: speed
+    term: Speed
+    aliases: [move, squares, feet]
+    tier: 1
+    topic: character-sheet-basics
+    status: draft
+    text: How far you can move on your turn, usually 30 feet. On a grid of 5-foot squares, divide by 5. Speed 30 is 6 squares.
+  - id: damage-roll
+    term: Damage Roll
+    aliases: [damage, rolling damage]
+    tier: 1
+    topic: basic-attack-roll
+    status: draft
+    text: After a hit, roll the weapon's damage dice and add the bonus listed with them, like 1d8 + 3. A miss deals no damage.
+  - id: combat-round
+    term: Rounds and Turns
+    aliases: [round, turn order, combat, initiative order]
+    tier: 1
+    topic: basic-combat-turn
+    status: draft
+    text: Everyone rolls Initiative and acts from highest to lowest. Each creature gets one turn per round (about 6 seconds). On your turn, move up to your Speed and take one action, in either order.
+
+  # ---------------- Tier 2: d20 tests ----------------
+  - id: ability-check
+    term: Ability Check
+    aliases: [skill check, check]
+    tier: 2
+    topic: d20-tests
+    status: draft
+    text: d20 + ability modifier (+ proficiency bonus if proficient in the skill or tool) against a DC. A natural 20 or 1 has no special effect.
+  - id: saving-throw
+    term: Saving Throw
+    aliases: [save]
+    tier: 2
+    topic: d20-tests
+    status: draft
+    text: A d20 roll to resist an effect, plus the ability modifier and your proficiency bonus if you're proficient in that save. A natural 20 or 1 has no special effect.
+  - id: attack-roll
+    term: Attack Roll
+    aliases: [to hit]
+    tier: 2
+    topic: attacking
+    status: draft
+    text: d20 + ability modifier + proficiency bonus (if proficient) against the target's AC. Meeting the AC hits. A natural 20 always hits (Critical Hit) and a natural 1 always misses.
+  - id: ability-modifier
+    term: Ability Modifier
+    aliases: [modifier, stat bonus]
+    tier: 2
+    topic: d20-tests
+    status: draft
+    text: (Score − 10) ÷ 2, rounded down. A score of 10–11 is +0, 12–13 is +1, 14–15 is +2, 16–17 is +3, 18–19 is +4, and 8–9 is −1.
+  - id: proficiency-bonus
+    term: Proficiency Bonus
+    aliases: [PB, proficiency]
+    tier: 2
+    topic: d20-tests
+    status: draft
+    text: +2 at levels 1–4, +3 at 5–8, +4 at 9–12, +5 at 13–16, +6 at 17–20. Added once to rolls you're proficient in. Never added to damage.
+  - id: difficulty-class
+    term: Difficulty Class (DC)
+    aliases: [DC, target number]
+    tier: 2
+    topic: d20-tests
+    status: draft
+    text: The number a check or save must meet or beat. 5 very easy, 10 easy, 15 medium, 20 hard, 25 very hard, 30 nearly impossible.
+  - id: advantage-disadvantage
+    term: Advantage and Disadvantage
+    aliases: [advantage, disadvantage, adv, dis, roll twice]
+    tier: 2
+    topic: d20-tests
+    status: draft
+    text: Roll two d20s and take the higher (Advantage) or lower (Disadvantage). Multiple sources don't stack. Having both cancels out, so you roll one d20, however many sources of each.
+  - id: passive-perception
+    term: Passive Perception
+    aliases: [passive check, passive score]
+    tier: 2
+    topic: d20-tests
+    status: draft
+    text: 10 + your Wisdom (Perception) modifier. Advantage adds 5 and Disadvantage subtracts 5. The DM uses it when you're not actively searching.
+  - id: critical-hit
+    term: Critical Hit
+    aliases: [crit, natural 20, nat 20, natural 1, nat 1]
+    tier: 2
+    topic: attacking
+    status: draft
+    text: A natural 20 on an attack roll always hits and is a Critical Hit. Roll all of the attack's damage dice twice and add modifiers once. A natural 1 on an attack always misses. Natural 20s and 1s do nothing special on checks or saves.
+
+  # ---------------- Tier 2: your turn ----------------
+  - id: turn
+    term: Your Turn
+    aliases: [action economy, round]
+    tier: 2
+    topic: your-turn
+    status: draft
+    text: Each turn you get movement up to your Speed, one Action, one Bonus Action (only if something grants one) and one free object interaction. You also get one Reaction per round. A round is about 6 seconds.
+  - id: movement
+    term: Movement and Speed
+    aliases: [speed, move, split movement]
+    tier: 2
+    topic: your-turn
+    status: draft
+    text: Move up to your Speed each turn. You can split it before, between and after your action, and between attacks.
+  - id: bonus-action
+    term: Bonus Action
+    aliases: [bonus]
+    tier: 2
+    topic: your-turn
+    status: draft
+    text: Only available when a feature, spell or other ability says something takes a Bonus Action. One per turn, and you can't use your Action in its place.
+  - id: reaction
+    term: Reaction
+    aliases: [reactions]
+    tier: 2
+    topic: your-turn
+    status: draft
+    text: An instant response to a trigger (Opportunity Attack, Ready, Reaction spells). One per round, and it resets at the start of your turn.
+  - id: object-interaction
+    term: Object Interaction
+    aliases: [free interaction, draw weapon, open door]
+    tier: 2
+    topic: your-turn
+    status: draft
+    text: One simple interaction with an object per turn is free. A second costs the Utilize action. You can also draw or stow one weapon with each attack you make in the Attack action.
+
+  # ---------------- Tier 2: actions ----------------
+  - id: attack-action
+    term: Attack (action)
+    aliases: [attack]
+    tier: 2
+    topic: actions
+    status: draft
+    text: Make one weapon or Unarmed Strike attack (two or more with Extra Attack). You can draw or stow one weapon with each attack.
+  - id: dash
+    term: Dash
+    aliases: [run]
+    tier: 2
+    topic: actions
+    status: draft
+    text: Gain extra movement equal to your Speed for this turn.
+  - id: disengage
+    term: Disengage
+    aliases: [retreat, withdraw]
+    tier: 2
+    topic: actions
+    status: draft
+    text: Your movement doesn't provoke Opportunity Attacks for the rest of this turn.
+  - id: dodge
+    term: Dodge
+    aliases: [defend]
+    tier: 2
+    topic: actions
+    status: draft
+    text: Until the start of your next turn, attacks against you have Disadvantage if you can see the attacker, and you make Dexterity saves with Advantage. Lost if you're Incapacitated or your Speed is 0.
+  - id: help
+    term: Help
+    aliases: [assist, aid]
+    tier: 2
+    topic: actions
+    status: draft
+    text: "Assist a check: an ally's next check with a skill or tool you're proficient in has Advantage. Assist an attack: an ally's next attack against an enemy within 5 feet of you has Advantage. Either must happen before the start of your next turn. Help can also stabilize a dying creature (DC 10 Wisdom (Medicine))."
+  - id: hide
+    term: Hide
+    aliases: [stealth, hidden, sneak]
+    tier: 2
+    topic: actions
+    status: draft
+    text: While Heavily Obscured or behind Three-Quarters or Total Cover, and out of every enemy's sight, make a DC 15 Dexterity (Stealth) check. On a success you're Invisible until you make noise, attack, cast a spell with a Verbal component, or are found.
+  - id: influence
+    term: Influence
+    aliases: [persuade, intimidate, deceive]
+    tier: 2
+    topic: actions
+    status: draft
+    text: Try to change a creature's attitude with Charisma (Deception, Intimidation, Performance, Persuasion) or Wisdom (Animal Handling).
+  - id: magic-action
+    term: Magic (action)
+    aliases: [cast a spell, use magic item]
+    tier: 2
+    topic: actions
+    status: draft
+    text: Cast a spell with a casting time of an action, use a magic item, or use a magical feature.
+  - id: ready
+    term: Ready
+    aliases: [readied action, hold action]
+    tier: 2
+    topic: actions
+    status: draft
+    text: Choose a trigger and an action (or movement). When the trigger happens, use your Reaction. A readied attack is one attack. A readied spell is cast now (slot spent) and held with Concentration.
+  - id: search
+    term: Search
+    aliases: [look, perception]
+    tier: 2
+    topic: actions
+    status: draft
+    text: Look for something with a Wisdom check (Insight, Medicine, Perception or Survival).
+  - id: study
+    term: Study
+    aliases: [recall, investigate]
+    tier: 2
+    topic: actions
+    status: draft
+    text: Work something out with an Intelligence check (Arcana, History, Investigation, Nature or Religion).
+  - id: utilize
+    term: Utilize
+    aliases: [use object]
+    tier: 2
+    topic: actions
+    status: draft
+    text: Use a nonmagical object, or make a second object interaction this turn.
+
+  # ---------------- Tier 2: attacking ----------------
+  - id: extra-attack
+    term: Extra Attack
+    aliases: [multiple attacks, multiattack]
+    tier: 2
+    topic: attacking
+    status: draft
+    text: When you take the Attack action on your turn, attack twice instead of once. You can move between the attacks. It doesn't apply to Readied attacks or Opportunity Attacks.
+  - id: finesse
+    term: Finesse
+    aliases: [dex weapon]
+    tier: 2
+    topic: attacking
+    status: draft
+    text: Use Strength or Dexterity for the attack and damage rolls, the same one for both.
+  - id: unarmed-strike
+    term: Unarmed Strike
+    aliases: [punch, kick]
+    tier: 2
+    topic: attacking
+    status: draft
+    text: An attack anyone can make (proficiency applies). On a hit, choose to deal 1 + Strength modifier bludgeoning damage, Grapple, or Shove.
+  - id: resistance-vulnerability
+    term: Resistance, Vulnerability and Immunity
+    aliases: [resistance, vulnerability, immunity, half damage]
+    tier: 2
+    topic: attacking
+    status: draft
+    text: Resistance halves the damage (round down), Vulnerability doubles it, and Immunity prevents it. These are applied last and don't stack with themselves.
+  - id: range
+    term: Range
+    aliases: [long range, normal range]
+    tier: 2
+    topic: attacking
+    status: draft
+    text: Ranged weapons list normal/long range. Beyond normal range you have Disadvantage. Beyond long range you can't attack.
+
+  # ---------------- Tier 2: HP and dying ----------------
+  - id: hit-points
+    term: Hit Points
+    aliases: [HP, bloodied]
+    tier: 2
+    topic: hit-points-and-dying
+    status: draft
+    text: Damage reduces HP and healing restores it, up to your maximum. At half HP or less you're Bloodied.
+  - id: temporary-hit-points
+    term: Temporary Hit Points
+    aliases: [temp HP, THP]
+    tier: 2
+    topic: hit-points-and-dying
+    status: draft
+    text: A damage buffer lost before real HP. They don't stack (keep the higher amount), aren't healing, and last until used up or you finish a Long Rest.
+  - id: instant-death
+    term: Instant Death
+    aliases: [massive damage]
+    tier: 2
+    topic: hit-points-and-dying
+    status: draft
+    text: If damage drops you to 0 HP and the remaining damage equals or exceeds your HP maximum, you die.
+  - id: death-saving-throw
+    term: Death Saving Throw
+    aliases: [death save, dying]
+    tier: 2
+    topic: hit-points-and-dying
+    status: draft
+    text: At 0 HP, roll a d20 at the start of each turn. 10+ is a success, 9 or lower a failure, a natural 1 counts as two failures, and a natural 20 means you regain 1 HP. Three successes and you're Stable. Three failures and you die. Taking damage counts as 1 failure, or 2 from a Critical Hit.
+  - id: stabilizing
+    term: Stabilizing
+    aliases: [stable, stabilize, healer's kit]
+    tier: 2
+    topic: hit-points-and-dying
+    status: draft
+    text: Use the Help action with a DC 10 Wisdom (Medicine) check, or use a Healer's Kit (Utilize, no check). A Stable creature stops rolling death saves and regains 1 HP after 1d4 hours.
+  - id: healing
+    term: Healing
+    aliases: [heal, regain hit points]
+    tier: 2
+    topic: hit-points-and-dying
+    status: draft
+    text: Restores HP up to your maximum. Any healing at 0 HP makes you conscious and resets your death saves.
+
+  # ---------------- Tier 2: resting ----------------
+  - id: short-rest
+    term: Short Rest
+    aliases: [short]
+    tier: 2
+    topic: resting
+    status: draft
+    text: 1 hour. Spend Hit Point Dice to heal (each die + Con modifier). Interrupted by rolling Initiative, casting a non-cantrip spell, or taking damage.
+  - id: long-rest
+    term: Long Rest
+    aliases: [long, sleep]
+    tier: 2
+    topic: resting
+    status: draft
+    text: 8 hours. Regain all HP and all Hit Point Dice, and reduce Exhaustion by 1. You need at least 1 HP, and you can only have one per 24 hours. Interrupted after 1+ hour = Short Rest benefits, and resuming takes +1 hour.
+  - id: hit-point-dice
+    term: Hit Point Dice
+    aliases: [hit dice, HD]
+    tier: 2
+    topic: resting
+    status: draft
+    text: One die per level (its size depends on your class). Spend them on a Short Rest to heal. All are regained on a Long Rest.
+
+  # ---------------- Tier 3: conditions ----------------
+  - id: prone
+    term: Prone
+    aliases: [knocked down, lying down]
+    tier: 3
+    topic: conditions
+    status: draft
+    text: Crawl, or spend half your Speed to stand (you can't with Speed 0). Your attacks have Disadvantage. Attacks against you have Advantage within 5 feet and Disadvantage from farther away.
+  - id: grappled
+    term: Grappled
+    aliases: [grabbed, held]
+    tier: 3
+    topic: conditions
+    status: draft
+    text: Speed 0. Disadvantage on attacks against anyone other than the grappler. The grappler can drag you. Escape with your action and an Athletics or Acrobatics check against its DC.
+  - id: frightened
+    term: Frightened
+    aliases: [fear, scared]
+    tier: 3
+    topic: conditions
+    status: draft
+    text: Disadvantage on ability checks and attack rolls while the source is in your line of sight, and you can't willingly move closer to it.
+  - id: poisoned
+    term: Poisoned
+    aliases: [poison]
+    tier: 3
+    topic: conditions
+    status: draft
+    text: Disadvantage on attack rolls and ability checks.
+  - id: restrained
+    term: Restrained
+    aliases: [entangled, webbed]
+    tier: 3
+    topic: conditions
+    status: draft
+    text: Speed 0. Attacks against you have Advantage, your attacks have Disadvantage, and you have Disadvantage on Dexterity saves.
+  - id: incapacitated
+    term: Incapacitated
+    aliases: []
+    tier: 3
+    topic: conditions
+    status: draft
+    text: No actions, Bonus Actions or Reactions. You can't speak, and Concentration is broken. Disadvantage on Initiative if you're Incapacitated when it's rolled.
+  - id: invisible
+    term: Invisible
+    aliases: [invisibility, unseen]
+    tier: 3
+    topic: conditions
+    status: draft
+    text: Attacks against you have Disadvantage and yours have Advantage, except against creatures that can see you. Effects that need to see their target can't target you. Advantage on Initiative.
+  - id: charmed
+    term: Charmed
+    aliases: [charm]
+    tier: 3
+    topic: conditions
+    status: draft
+    text: You can't attack or harm the charmer, and it has Advantage on social checks against you.
+  - id: blinded
+    term: Blinded
+    aliases: [blind]
+    tier: 3
+    topic: conditions
+    status: draft
+    text: You can't see and automatically fail sight-based checks. Attacks against you have Advantage and your attacks have Disadvantage.
+  - id: stunned
+    term: Stunned
+    aliases: [stun]
+    tier: 3
+    topic: conditions
+    status: draft
+    text: Incapacitated. You automatically fail Strength and Dexterity saves, and attacks against you have Advantage.
+  - id: paralyzed
+    term: Paralyzed
+    aliases: [paralysis, hold]
+    tier: 3
+    topic: conditions
+    status: draft
+    text: Incapacitated and Speed 0. You automatically fail Strength and Dexterity saves. Attacks against you have Advantage, and hits from within 5 feet are Critical Hits.
+  - id: unconscious
+    term: Unconscious
+    aliases: [knocked out, asleep]
+    tier: 3
+    topic: conditions
+    status: draft
+    text: Incapacitated and Prone, and you drop what you're holding. Speed 0, automatic failure on Strength and Dexterity saves, Advantage on attacks against you, and hits from within 5 feet are Critical Hits.
+
+  # ---------------- Tier 3: movement ----------------
+  - id: opportunity-attack
+    term: Opportunity Attack
+    aliases: [OA, attack of opportunity, AoO]
+    tier: 3
+    topic: movement-and-opportunity-attacks
+    status: draft
+    text: When a creature you can see leaves your reach using its movement, action, Bonus Action or Reaction, use your Reaction to make one melee attack. It isn't triggered by Disengage, teleporting, or being moved by something else.
+  - id: difficult-terrain
+    term: Difficult Terrain
+    aliases: [rough terrain, rubble]
+    tier: 3
+    topic: movement-and-opportunity-attacks
+    status: draft
+    text: Each foot of movement costs 1 extra foot. Overlapping difficult terrain counts only once. Other creatures' spaces count as difficult terrain.
+  - id: climbing-swimming
+    term: Climbing, Swimming and Crawling
+    aliases: [climb, swim, crawl]
+    tier: 3
+    topic: movement-and-opportunity-attacks
+    status: draft
+    text: Each foot costs 1 extra foot (2 extra in difficult terrain) unless you have a Climb or Swim Speed.
+  - id: moving-around-creatures
+    term: Moving Around Creatures
+    aliases: [move through, space]
+    tier: 3
+    topic: movement-and-opportunity-attacks
+    status: draft
+    text: You can pass through allies, Incapacitated or Tiny creatures, and creatures two or more sizes different from you. Their space is difficult terrain, and you can't end your move there.
+
+  # ---------------- Tier 3: grapple ----------------
+  - id: grapple
+    term: Grapple
+    aliases: [grab, grappling]
+    tier: 3
+    topic: grapple-and-shove
+    status: draft
+    text: An Unarmed Strike option. The target (up to one size larger, within reach, and you need a free hand) makes a Str or Dex save against DC 8 + your Str mod + PB, or is Grappled.
+  - id: shove
+    term: Shove
+    aliases: [push, knock prone]
+    tier: 3
+    topic: grapple-and-shove
+    status: draft
+    text: An Unarmed Strike option. The target (up to one size larger) makes a Str or Dex save against DC 8 + your Str mod + PB, or is pushed 5 feet or knocked Prone (your choice).
+
+  # ---------------- Tier 3: spellcasting ----------------
+  - id: spell-slot
+    term: Spell Slot
+    aliases: [slots, upcast, upcasting]
+    tier: 3
+    topic: spellcasting
+    status: draft
+    text: Leveled spells use a slot of their level or higher. Higher slots often boost the spell.
+  - id: cantrip
+    term: Cantrip
+    aliases: [level 0 spell]
+    tier: 3
+    topic: spellcasting
+    status: draft
+    text: A spell that uses no slot and can be cast at will. Doesn't count against the one-slot-per-turn rule.
+  - id: one-slot-per-turn
+    term: One Spell Slot per Turn
+    aliases: [bonus action spell rule, two spells, cast two spells]
+    tier: 3
+    topic: spellcasting
+    status: draft
+    text: You can't spend more than one spell slot on spells during a single turn. Cantrips and spells cast without slots are exempt. The limit is per turn, so a Reaction spell on another creature's turn is fine.
+  - id: components
+    term: Components (V, S, M)
+    aliases: [verbal, somatic, material, focus, component pouch]
+    tier: 3
+    topic: spellcasting
+    status: draft
+    text: V means you must speak. S needs a free hand. M needs the materials or a focus or component pouch (costly or consumed materials must be real). The same hand can handle S and M.
+  - id: spell-save-dc
+    term: Spell Save DC and Spell Attack
+    aliases: [save DC, spell attack bonus]
+    tier: 3
+    topic: spellcasting
+    status: draft
+    text: Save DC = 8 + spellcasting modifier + proficiency bonus. Spell attack bonus = spellcasting modifier + proficiency bonus.
+  - id: ritual
+    term: Ritual Casting
+    aliases: [ritual]
+    tier: 3
+    topic: spellcasting
+    status: draft
+    text: Spells with the Ritual tag can be cast without a slot by adding 10 minutes to the casting time. The spell must be prepared unless a feature says otherwise.
+  - id: armor-casting
+    term: Casting in Armor
+    aliases: [armor proficiency]
+    tier: 3
+    topic: spellcasting
+    status: draft
+    text: You can't cast spells while wearing armor you aren't proficient with.
+  - id: concentration-rule
+    term: Concentration
+    aliases: [concentrating, con save]
+    tier: 3
+    topic: concentration
+    status: draft
+    text: One Concentration spell at a time. It ends if you're Incapacitated, die, cast another Concentration spell, or fail a Con save after damage (DC 10 or half the damage, max 30, one save per source).
+
+  # ---------------- Tier 3: cover & ranged ----------------
+  - id: cover
+    term: Cover
+    aliases: [half cover, three-quarters cover, total cover]
+    tier: 3
+    topic: cover-and-ranged
+    status: draft
+    text: Half Cover gives +2 to AC and Dex saves. Three-Quarters gives +5. Total Cover means you can't be targeted directly. Cover doesn't stack.
+  - id: ranged-in-melee
+    term: Ranged Attacks in Close Combat
+    aliases: [shooting in melee, point blank]
+    tier: 3
+    topic: cover-and-ranged
+    status: draft
+    text: Ranged attack rolls (including spell attacks) have Disadvantage if an enemy within 5 feet can see you and isn't Incapacitated.
+
+  # ---------------- Tier 3: two-weapon, mastery, inspiration ----------------
+  - id: two-weapon-fighting
+    term: Two-Weapon Fighting (Light property)
+    aliases: [dual wield, off-hand attack, light weapon]
+    tier: 3
+    topic: two-weapon-fighting
+    status: draft
+    text: After attacking with a Light weapon in the Attack action, make one extra attack as a Bonus Action with a different Light weapon. Don't add your ability modifier to its damage (unless it's negative or you have the fighting style).
+  - id: weapon-mastery-properties
+    term: Weapon Mastery Properties
+    aliases: [cleave, graze, nick, push, sap, slow, topple, vex, mastery]
+    tier: 3
+    topic: weapon-mastery
+    status: draft
+    text: "Cleave: extra attack on an adjacent foe (once per turn). Graze: ability modifier damage on a miss. Nick: Light extra attack becomes part of the Attack action. Push: 10 feet (Large or smaller). Sap: target has Disadvantage on its next attack. Slow: −10 feet Speed. Topple: Con save or Prone. Vex: Advantage on your next attack against the target."
+  - id: heroic-inspiration-rule
+    term: Heroic Inspiration
+    aliases: [inspiration, reroll]
+    tier: 3
+    topic: heroic-inspiration
+    status: draft
+    text: Spend it to reroll any one die right after rolling, and keep the new result. You can hold only one. Give an extra one to a PC who doesn't have one, or it's lost.
+
+  # ---------------- Tier 4 ----------------
+  - id: exhaustion
+    term: Exhaustion
+    aliases: [tired, fatigue]
+    tier: 4
+    topic: exhaustion
+    status: draft
+    text: Levels 1–6. −2 × level to D20 Tests and −5 feet × level to Speed. Level 6 is death. A Long Rest removes 1 level.
+  - id: obscured
+    term: Lightly and Heavily Obscured
+    aliases: [dim light, darkness, fog, obscurement]
+    tier: 4
+    topic: vision-and-light
+    status: draft
+    text: Lightly Obscured (dim light, light fog) gives Disadvantage on sight-based Perception. Heavily Obscured (darkness, thick fog) leaves you effectively Blinded when looking into it.
+  - id: darkvision
+    term: Darkvision
+    aliases: [night vision]
+    tier: 4
+    topic: vision-and-light
+    status: draft
+    text: Within range, dim light counts as bright and darkness counts as dim (so Perception in darkness still has Disadvantage). You see in shades of gray.
+  - id: blindsight
+    term: Blindsight
+    aliases: []
+    tier: 4
+    topic: vision-and-light
+    status: draft
+    text: Perceive your surroundings within range without relying on sight.
+  - id: truesight
+    term: Truesight
+    aliases: [see invisible]
+    tier: 4
+    topic: vision-and-light
+    status: draft
+    text: Within range, see through magical darkness, see Invisible creatures, spot visual illusions, see true forms, and see into the Ethereal Plane.
+  - id: unseen-attackers
+    term: Unseen Attackers and Targets
+    aliases: [can't see, attacking blind]
+    tier: 4
+    topic: vision-and-light
+    status: draft
+    text: Attacking a target you can't see has Disadvantage (and misses if you pick the wrong space). Attacking someone who can't see you has Advantage. If neither side can see, they cancel.
+  - id: initiative
+    term: Initiative
+    aliases: [turn order, init]
+    tier: 4
+    topic: initiative-and-surprise
+    status: draft
+    text: A Dexterity check at the start of combat. Highest goes first. The DM breaks ties involving monsters, and players break ties between PCs. Invisible gives Advantage. Incapacitated or surprised gives Disadvantage.
+  - id: surprise
+    term: Surprise
+    aliases: [ambush, surprised]
+    tier: 4
+    topic: initiative-and-surprise
+    status: draft
+    text: A surprised creature has Disadvantage on its Initiative roll. It doesn't lose its turn.
+  - id: falling
+    term: Falling
+    aliases: [fall damage]
+    tier: 4
+    topic: falling-and-suffocating
+    status: draft
+    text: 1d6 bludgeoning per 10 feet fallen (max 20d6). You land Prone unless you take no damage.
+  - id: jumping
+    term: Jumping
+    aliases: [long jump, high jump]
+    tier: 4
+    topic: falling-and-suffocating
+    status: draft
+    text: Long jump = Strength score in feet with a 10-foot run-up (half from standing). High jump = 3 + Str modifier feet (half from standing). It costs movement.
+  - id: suffocating
+    term: Suffocating
+    aliases: [hold breath, drowning, choking]
+    tier: 4
+    topic: falling-and-suffocating
+    status: draft
+    text: You can hold your breath for 1 + Con modifier minutes (minimum 30 seconds). After that, gain 1 Exhaustion level at the end of each of your turns. Those levels go away once you can breathe.
+  - id: underwater-combat
+    term: Underwater Combat
+    aliases: [underwater, swimming combat]
+    tier: 4
+    topic: underwater-and-mounted
+    status: draft
+    text: Without a Swim Speed, melee weapon attacks have Disadvantage unless the weapon is Piercing. Ranged attacks miss beyond normal range and have Disadvantage within it. Resistance to Fire when fully submerged.
+  - id: mounted-combat
+    term: Mounted Combat
+    aliases: [mount, horse, riding]
+    tier: 4
+    topic: underwater-and-mounted
+    status: draft
+    text: Mounting or dismounting costs half your Speed. A controlled mount uses your Initiative and can only Dash, Disengage or Dodge. If the mount is moved against its will, make a DC 10 Dex save or fall Prone.
+  - id: travel-pace
+    term: Travel Pace
+    aliases: [forced march, travel]
+    tier: 4
+    topic: exploration-extras
+    status: draft
+    text: "Fast: 4 mph, 30 miles per day, Disadvantage on Perception/Survival. Normal: 3 mph, 24 miles per day, Disadvantage on Stealth. Slow: 2 mph, 18 miles per day, Advantage on Perception/Survival. Each hour past 8: Con save (DC 10 + 1 per extra hour) or gain 1 Exhaustion level."
+  - id: carrying
+    term: Carrying Capacity
+    aliases: [encumbrance, lift, drag]
+    tier: 4
+    topic: exploration-extras
+    status: draft
+    text: Carry Strength × 15 pounds (Small or Medium). Push, drag or lift Strength × 30 pounds.
+  - id: crafting
+    term: Crafting
+    aliases: [craft, smithing]
+    tier: 4
+    topic: exploration-extras
+    status: draft
+    text: Needs tool proficiency. Materials cost half the item's price, and it takes 1 day (8 hours) of work per 10 GP of price.

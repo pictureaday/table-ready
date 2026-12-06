@@ -1,0 +1,104 @@
+# Table Ready — scenarios: Your First Saving Throw
+# Version: 0.1.0 | Updated: 2026-12-06 10:05 EST
+topic: basic-saving-throw
+scenarios:
+  - id: b-save-trap
+    status: draft
+    title: Fire trap!
+    situation: >-
+      You step on a stone tile and flames burst from the walls. The DM says, "Make a Dexterity saving
+      throw." Your d20 shows 11.
+    card:
+      - { label: Dexterity, value: "14 (+2)" }
+      - { label: DEX saving throw, value: "+2" }
+      - { label: Stealth, value: "+4" }
+      - { label: d20 roll, value: "11" }
+    type: single
+    prompt: What total do you tell the DM?
+    options:
+      - id: thirteen
+        text: "13"
+        correct: true
+        why: Use your Dexterity saving throw bonus. 11 + 2 = 13.
+      - id: fifteen
+        text: "15"
+        correct: false
+        why: Stealth is a skill for ability checks. Saving throws use the saving throw bonus.
+      - id: twentyfive
+        text: "25"
+        correct: false
+        why: Add the bonus (+2), not the Dexterity score (14).
+    takeaway: For a save, add the saving throw bonus for the ability the DM names.
+    refs: [saving-throw]
+
+  - id: b-save-check-or-save
+    status: draft
+    title: Check or save?
+    situation: >-
+      Two things happen in one session. First, you try to jump across a stream. Later, a cloud of
+      poison gas drifts over you.
+    type: single
+    prompt: Which is which?
+    options:
+      - id: right
+        text: The jump is an ability check. The poison is a saving throw.
+        correct: true
+        why: You chose to jump, so that's a check. The poison is happening to you, so you resist it with a save.
+      - id: swapped
+        text: The jump is a saving throw. The poison is an ability check.
+        correct: false
+        why: It's the other way around. A save resists something being done to you.
+      - id: both-checks
+        text: Both are ability checks
+        correct: false
+        why: Resisting poison is a saving throw. It's something happening to you, not something you try.
+    takeaway: Check = you try something. Save = you resist something.
+    refs: [saving-throw, ability-check]
+
+  - id: b-save-meet-dc
+    status: draft
+    title: Resisting the poison
+    situation: >-
+      Poison gas fills the room. The DM says, "Make a Constitution saving throw, DC 12." Your total is 12.
+    card:
+      - { label: Your total, value: "12" }
+      - { label: DC, value: "12" }
+    type: single
+    prompt: Do you resist the poison?
+    options:
+      - id: yes
+        text: "Yes"
+        correct: true
+        why: Equal to the DC is a success, the same as for ability checks.
+      - id: no
+        text: No. You needed 13.
+        correct: false
+        why: You only need to equal the DC.
+    takeaway: Saves work like checks. Meet or beat the DC to succeed.
+    refs: [saving-throw, meet-or-beat]
+
+  - id: b-save-not-your-turn
+    status: draft
+    title: On the monster's turn
+    situation: >-
+      It's a monster's turn, not yours. It breathes a cone of frost and the DM asks you for a
+      Constitution saving throw.
+    card:
+      - { label: CON saving throw, value: "+3" }
+    type: single
+    prompt: What do you do?
+    options:
+      - id: roll-now
+        text: Roll a d20 now, add 3 and tell the DM the total
+        correct: true
+        why: Saving throws happen whenever the danger happens, on anyone's turn. They don't use up anything on your turn.
+      - id: wait
+        text: Wait until your own turn to roll
+        correct: false
+        why: You roll the save right away, when the effect happens.
+      - id: use-action
+        text: Roll it, but you lose your action on your next turn
+        correct: false
+        why: Saving throws are free. They don't cost you anything on your turn.
+    takeaway: You make saves whenever the DM asks, even on someone else's turn. They're free.
+    refs: [saving-throw]

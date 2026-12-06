@@ -1,0 +1,155 @@
+# Table Ready — scenarios: Making an Attack
+# Version: 0.1.0 | Updated: 2026-12-05 14:55 EST
+topic: attacking
+scenarios:
+  - id: atk-crit-damage
+    status: draft
+    title: Natural 20!
+    situation: >-
+      You roll a natural 20 attacking with your longsword (1d8 slashing). Your Strength modifier
+      is +3.
+    card:
+      - { label: Weapon, value: Longsword 1d8 }
+      - { label: Strength modifier, value: "+3" }
+    type: single
+    prompt: What damage do you roll?
+    options:
+      - id: two-d8-plus3
+        text: 2d8 + 3
+        correct: true
+        why: A Critical Hit doubles the damage dice. Modifiers are added once.
+      - id: two-d8-plus6
+        text: 2d8 + 6
+        correct: false
+        why: Only the dice are doubled, not the modifier.
+      - id: double-total
+        text: Roll 1d8 + 3, then double the total
+        correct: false
+        why: You roll extra dice, and then add the modifier once.
+      - id: max-damage
+        text: 8 + 3 (maximum damage)
+        correct: false
+        why: The core rules roll extra dice rather than using maximum damage.
+    takeaway: Critical Hit = roll all the attack's damage dice twice, then add modifiers once.
+    refs: [critical-hit]
+
+  - id: atk-finesse
+    status: draft
+    title: The nimble duelist
+    situation: >-
+      You're a Rogue with Strength 10 (+0) and Dexterity 16 (+3), proficient with your rapier,
+      which has the Finesse property. You're level 1.
+    card:
+      - { label: Strength, value: "10 (+0)" }
+      - { label: Dexterity, value: "16 (+3)" }
+      - { label: Proficiency bonus, value: "+2" }
+    type: single
+    prompt: What are your rapier's attack bonus and damage?
+    options:
+      - id: dex-both
+        text: +5 to hit, 1d8 + 3 damage
+        correct: true
+        why: Finesse lets you use Dexterity, and you use it for both attack and damage. +3 (Dex) +2 (proficiency) to hit.
+      - id: dex-hit-str-dmg
+        text: +5 to hit, 1d8 + 0 damage
+        correct: false
+        why: You use the same ability for the attack and the damage.
+      - id: prof-dmg
+        text: +5 to hit, 1d8 + 5 damage
+        correct: false
+        why: Proficiency bonus is never added to damage.
+      - id: str
+        text: +2 to hit, 1d8 damage
+        correct: false
+        why: You can use Strength, but Finesse lets you use your better Dexterity.
+    takeaway: Finesse = choose Strength or Dexterity, then use that same one for attack and damage.
+    refs: [finesse, attack-roll]
+
+  - id: atk-extra-attack-move
+    status: draft
+    title: Two goblins
+    situation: >-
+      You're a level 5 Fighter (Extra Attack) with a longsword. Goblin A is next to you.
+      Goblin B is 15 feet away. Your Speed is 30 feet and nothing grants you a Bonus Action.
+    card:
+      - { label: Level, value: 5 (Extra Attack) }
+      - { label: Speed, value: 30 ft }
+    type: turn
+    prompt: Build your turn.
+    slots:
+      - name: Action
+        options:
+          - id: split
+            text: Attack goblin A, move 10 feet, attack goblin B
+            legal: true
+            why: You can move between the attacks granted by Extra Attack.
+          - id: three
+            text: Attack goblin A three times
+            legal: false
+            why: Extra Attack gives two attacks per Attack action, not three.
+          - id: no-move-between
+            text: Attack goblin A twice
+            legal: true
+            why: Legal. You could also have split the attacks, since moving between them is allowed.
+      - name: Bonus Action
+        options:
+          - id: none
+            text: Nothing
+            legal: true
+            why: You don't have a Bonus Action to use.
+          - id: third
+            text: A third attack against goblin B
+            legal: false
+            why: Nothing grants you a Bonus Action attack here.
+    takeaway: Extra Attack = two attacks when you take the Attack action, and you can move between them.
+    refs: [extra-attack, movement]
+
+  - id: atk-resistance
+    status: draft
+    title: Fire against the salamander-kin
+    situation: >-
+      Your attack deals 15 fire damage to a creature with Resistance to fire.
+    type: single
+    prompt: How much damage does it take?
+    options:
+      - id: seven
+        text: "7"
+        correct: true
+        why: Resistance halves the damage, rounding down.
+      - id: eight
+        text: "8"
+        correct: false
+        why: Halved damage rounds down. 15 ÷ 2 = 7.5, so 7.
+      - id: zero
+        text: "0"
+        correct: false
+        why: That's Immunity, not Resistance.
+    takeaway: Resistance = half damage (round down). Vulnerability = double. Immunity = none.
+    refs: [resistance-vulnerability]
+
+  - id: atk-range
+    status: draft
+    title: Long shot
+    situation: >-
+      You have a longbow (range 150/600). A fleeing bandit is 200 feet away and nothing else is
+      affecting your roll.
+    card:
+      - { label: Weapon, value: Longbow 150/600 ft }
+      - { label: Distance, value: 200 ft }
+    type: single
+    prompt: How do you make the attack?
+    options:
+      - id: disadvantage
+        text: Roll with Disadvantage
+        correct: true
+        why: Beyond normal range (150 feet) but within long range (600 feet) means Disadvantage.
+      - id: normal
+        text: Roll normally
+        correct: false
+        why: 200 feet is past the 150-foot normal range.
+      - id: cannot
+        text: You can't make the attack
+        correct: false
+        why: You only can't attack beyond the long range of 600 feet.
+    takeaway: Beyond normal range = Disadvantage. Beyond long range = no attack.
+    refs: [range]

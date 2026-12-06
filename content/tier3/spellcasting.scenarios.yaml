@@ -1,0 +1,205 @@
+# Table Ready — scenarios: Casting Spells
+# Version: 0.1.0 | Updated: 2026-12-05 15:30 EST
+# Spells are described generically on purpose; these scenarios teach the casting rules, not specific spells.
+topic: spellcasting
+scenarios:
+  - id: spell-one-slot
+    status: draft
+    title: Double-casting
+    situation: >-
+      You're a level 3 caster with 1st- and 2nd-level slots left. You know a 1st-level spell with
+      a casting time of 1 Bonus Action, a 2nd-level spell that takes an Action, and an attack
+      cantrip that takes an Action.
+    card:
+      - { label: Slots left, value: "1st: 2, 2nd: 1" }
+      - { label: Known, value: "1st-level Bonus Action spell, 2nd-level Action spell, Action cantrip" }
+    type: turn
+    prompt: Build your turn.
+    slots:
+      - name: Bonus Action
+        options:
+          - id: b-leveled
+            text: Cast the 1st-level Bonus Action spell (uses a slot)
+            legal: true
+            why: Fine on its own.
+          - id: b-none
+            text: Nothing
+            legal: true
+            why: Fine.
+      - name: Action
+        options:
+          - id: a-cantrip
+            text: Cast the cantrip (Magic action)
+            legal: true
+            why: Cantrips don't use slots, so they never break the one-slot-per-turn rule.
+          - id: a-leveled
+            text: Cast the 2nd-level spell (Magic action, uses a slot)
+            legal: true
+            why: Fine on its own.
+    conflicts:
+      - options: [b-leveled, a-leveled]
+        why: You can't spend more than one spell slot on spells in the same turn.
+    takeaway: One spell slot per turn. Pair a leveled spell with a cantrip, not with another leveled spell.
+    refs: [one-slot-per-turn, cantrip, spell-slot]
+
+  - id: spell-reaction-own-turn
+    status: draft
+    title: Shield on your own turn
+    situation: >-
+      On your turn you cast a 1st-level spell with your action (using a slot). Before your turn
+      ends, an enemy's Readied attack swings at you. You know a 1st-level Reaction spell that
+      would protect you.
+    card:
+      - { label: Slots spent this turn, value: 1 }
+      - { label: Reaction, value: Available }
+    type: single
+    prompt: Can you cast the Reaction spell?
+    options:
+      - id: no
+        text: No. You've already spent a spell slot this turn.
+        correct: true
+        why: The limit applies to the whole turn, including Reaction spells cast during it.
+      - id: yes
+        text: Yes. Reactions don't count toward the limit.
+        correct: false
+        why: The limit counts slots spent on spells during the turn, whatever their casting time.
+      - id: next
+        text: No, and you also can't cast it on the enemy's next turn.
+        correct: false
+        why: On another creature's turn you're free to spend a slot on a Reaction spell. The limit is per turn.
+    takeaway: The one-slot limit covers Reaction spells on your own turn. Other creatures' turns are fresh.
+    refs: [one-slot-per-turn, reaction]
+
+  - id: spell-legal-turns
+    status: draft
+    title: Which turns are legal?
+    situation: >-
+      You're a caster who knows a variety of spells and cantrips. Assume you have slots and the
+      right casting times for each option.
+    type: multi
+    prompt: Which of these turns are legal? Choose all that apply.
+    options:
+      - id: leveled-cantrip
+        text: A leveled spell with your Action, and a Bonus Action cantrip
+        correct: true
+        why: Only one slot spent.
+      - id: cantrip-leveled-bonus
+        text: A cantrip with your Action, and a leveled Bonus Action spell
+        correct: true
+        why: Only one slot spent.
+      - id: two-leveled
+        text: A leveled Bonus Action spell and a leveled Action spell
+        correct: false
+        why: Two slots in one turn isn't allowed.
+      - id: two-cantrip-action
+        text: Two cantrips, both with your one Action
+        correct: false
+        why: Each spell with a casting time of an Action needs its own Action. You only get one.
+      - id: attack-spell
+        text: A leveled spell with your Action, then a weapon attack with your Bonus Action (no feature grants one)
+        correct: false
+        why: You need a feature or rule that grants a Bonus Action attack.
+    takeaway: Casting time (Action/Bonus Action) and the one-slot rule both have to work.
+    refs: [one-slot-per-turn, bonus-action]
+
+  - id: spell-somatic-hands
+    status: draft
+    title: Sword, shield and a spell
+    situation: >-
+      Your Paladin holds a longsword and a shield. You want to cast a spell with Verbal and
+      Somatic components (no Material). You don't have the War Caster feat.
+    card:
+      - { label: Hands, value: Longsword + shield }
+      - { label: Components, value: "V, S" }
+    type: single
+    prompt: What do you need to do?
+    options:
+      - id: stow
+        text: Put away the longsword first (your free object interaction), then cast.
+        correct: true
+        why: Somatic components need a free hand. Stowing the weapon frees one.
+      - id: nothing
+        text: Nothing. Hands don't matter for spells.
+        correct: false
+        why: Somatic components need a free hand.
+      - id: cant
+        text: You can't cast it while using a shield.
+        correct: false
+        why: You can, once you have a free hand.
+    takeaway: Somatic components need a free hand. Weapon + shield means no free hand.
+    refs: [components]
+
+  - id: spell-ritual
+    status: draft
+    title: A quiet ritual
+    situation: >-
+      Exploring a crypt, your wizard wants to cast a 1st-level spell that has the Ritual tag and
+      that you have prepared. You're out of 1st-level slots.
+    card:
+      - { label: 1st-level slots, value: 0 }
+    type: single
+    prompt: Can you cast it?
+    options:
+      - id: ritual
+        text: Yes, as a ritual. It takes 10 extra minutes and uses no slot.
+        correct: true
+        why: Ritual casting skips the slot in exchange for 10 extra minutes.
+      - id: no
+        text: No. You need a slot.
+        correct: false
+        why: Spells with the Ritual tag can be cast without a slot.
+      - id: action
+        text: Yes, as an action with no slot
+        correct: false
+        why: Ritual casting adds 10 minutes to the casting time.
+    takeaway: Ritual = +10 minutes, no slot. Great for exploring, not for combat.
+    refs: [ritual]
+
+  - id: spell-save-dc
+    status: draft
+    title: How hard to resist?
+    situation: >-
+      You're a level 4 Cleric with Wisdom 16. You cast a spell that makes the target make a saving throw.
+    card:
+      - { label: Wisdom, value: "16 (+3)" }
+      - { label: Proficiency bonus, value: "+2" }
+    type: single
+    prompt: What's your spell save DC?
+    options:
+      - id: thirteen
+        text: "13"
+        correct: true
+        why: 8 + 3 (Wisdom) + 2 (proficiency) = 13.
+      - id: fifteen
+        text: "15"
+        correct: false
+        why: That adds the Wisdom modifier twice. It's 8 + 3 + 2.
+      - id: twentyfour
+        text: "24"
+        correct: false
+        why: Use the modifier (+3), not the score (16).
+    takeaway: Spell save DC = 8 + spellcasting modifier + proficiency bonus.
+    refs: [spell-save-dc]
+
+  - id: spell-armor
+    status: draft
+    title: The armored wizard
+    situation: >-
+      Your wizard found plate armor and put it on. You're not proficient with Heavy Armor.
+    type: single
+    prompt: What happens when you try to cast a spell?
+    options:
+      - id: cant
+        text: You can't cast spells while wearing it.
+        correct: true
+        why: You can only cast spells while wearing armor you're proficient with.
+      - id: dis
+        text: You cast with Disadvantage on spell attacks.
+        correct: false
+        why: It's not a penalty. You just can't cast.
+      - id: fine
+        text: Nothing. Only Somatic spells are affected.
+        correct: false
+        why: Wearing armor without proficiency stops all spellcasting.
+    takeaway: No armor proficiency = no spellcasting in that armor.
+    refs: [armor-casting]

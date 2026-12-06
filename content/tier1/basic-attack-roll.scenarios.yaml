@@ -1,0 +1,140 @@
+# Table Ready — scenarios: Your First Attack
+# Version: 0.1.0 | Updated: 2026-12-06 10:05 EST
+topic: basic-attack-roll
+scenarios:
+  - id: b-atk-hit-or-miss
+    status: draft
+    title: Swing at the goblin
+    situation: >-
+      It's your turn and a goblin is right next to you. You attack with your longsword. The d20 shows 10.
+      The DM says the goblin's AC is 15.
+    card:
+      - { label: Longsword, value: "+5 to hit, 1d8 + 3 damage" }
+      - { label: d20 roll, value: "10" }
+      - { label: Goblin AC, value: "15" }
+    type: single
+    prompt: Do you hit?
+    options:
+      - id: hit
+        text: Yes. 10 + 5 = 15, which equals the AC.
+        correct: true
+        why: Add your attack bonus and compare to AC. Equal or higher hits.
+      - id: miss-tie
+        text: No. 15 doesn't beat 15.
+        correct: false
+        why: You don't need to beat the AC, only equal it. Ties go to the attacker.
+      - id: miss-raw
+        text: No. 10 is lower than 15.
+        correct: false
+        why: Add your attack bonus (+5) to the d20 before comparing.
+      - id: damage-add
+        text: Yes. 10 + 5 + 3 = 18.
+        correct: false
+        why: The damage bonus (+3) isn't part of the attack roll. Only add the to-hit bonus, then roll damage separately.
+    takeaway: d20 + attack bonus. Equal or beat the target's AC to hit.
+    refs: [attack-roll, armor-class]
+
+  - id: b-atk-damage
+    status: draft
+    title: You hit! Now what?
+    situation: >-
+      Your longsword attack hits the goblin. Your sheet says the longsword does 1d8 + 3 damage.
+      You roll the d8 and it shows 5.
+    card:
+      - { label: Longsword, value: "+5 to hit, 1d8 + 3 damage" }
+      - { label: d8 roll, value: "5" }
+    type: single
+    prompt: How much damage do you deal?
+    options:
+      - id: eight
+        text: "8"
+        correct: true
+        why: Roll the damage die and add the number after the +. 5 + 3 = 8.
+      - id: five
+        text: "5"
+        correct: false
+        why: Don't forget to add the + 3.
+      - id: ten
+        text: "10"
+        correct: false
+        why: The +5 is for hitting. For damage, add the + 3 from the damage entry.
+    takeaway: On a hit, roll the weapon's damage dice and add the bonus listed with them.
+    refs: [damage-roll]
+
+  - id: b-atk-miss
+    status: draft
+    title: Not quite
+    situation: >-
+      You shoot an arrow at a bandit. Your d20 shows 6 and your shortbow is +4 to hit. The bandit's AC is 12.
+    card:
+      - { label: Shortbow, value: "+4 to hit, 1d6 + 2 damage" }
+      - { label: d20 roll, value: "6" }
+      - { label: Bandit AC, value: "12" }
+    type: single
+    prompt: What happens?
+    options:
+      - id: miss
+        text: You miss. No damage roll.
+        correct: true
+        why: 6 + 4 = 10, which is less than AC 12. On a miss you don't roll damage.
+      - id: half
+        text: You miss, but roll damage and deal half
+        correct: false
+        why: A missed attack does no damage. You only roll damage on a hit.
+      - id: hit
+        text: You hit, because 6 + 4 + 2 = 12
+        correct: false
+        why: The + 2 is the damage bonus. It isn't added to the attack roll.
+    takeaway: Miss means nothing happens. Only roll damage after a hit.
+    refs: [attack-roll, armor-class]
+
+  - id: b-atk-when-attacked
+    status: draft
+    title: The orc swings at you
+    situation: >-
+      It's the orc's turn. The DM says, "The orc swings its axe at you."
+    card:
+      - { label: Your Armor Class, value: "16" }
+    type: single
+    prompt: What do you roll?
+    options:
+      - id: nothing
+        text: Nothing. The DM rolls and compares the total to your AC of 16.
+        correct: true
+        why: The attacker rolls. Your Armor Class is the target number.
+      - id: dodge-roll
+        text: A d20 to try to dodge
+        correct: false
+        why: You don't roll to avoid attacks. Your Armor Class already does that job.
+      - id: dex-save
+        text: A Dexterity saving throw
+        correct: false
+        why: Attacks use the attacker's roll against your AC. Saving throws are for other kinds of danger.
+    takeaway: When you're attacked, the DM rolls against your Armor Class. You don't roll.
+    refs: [armor-class, attack-roll]
+
+  - id: b-atk-pick-bonus
+    status: draft
+    title: Which bonus?
+    situation: >-
+      You attack with your dagger. Your sheet lists two weapons.
+    card:
+      - { label: Longsword, value: "+5 to hit, 1d8 + 3 damage" }
+      - { label: Dagger, value: "+6 to hit, 1d4 + 4 damage" }
+    type: single
+    prompt: What do you add to your d20 to hit?
+    options:
+      - id: plus6
+        text: "+6"
+        correct: true
+        why: Use the attack bonus listed for the weapon you're actually attacking with.
+      - id: plus5
+        text: "+5"
+        correct: false
+        why: That's the longsword's bonus. Each weapon can have its own bonus.
+      - id: plus4
+        text: "+4"
+        correct: false
+        why: That's the dagger's damage bonus, not its attack bonus.
+    takeaway: Each weapon has its own to-hit and damage. Use the line for the weapon you're using.
+    refs: [attack-roll]

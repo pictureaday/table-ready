@@ -1,0 +1,68 @@
+# Table Ready — scenarios: Initiative and Surprise
+# Version: 0.1.0 | Updated: 2026-12-05 15:55 EST
+topic: initiative-and-surprise
+scenarios:
+  - id: init-surprised
+    status: draft
+    title: Ambush!
+    situation: >-
+      Bandits leap out of the trees. You didn't notice them, so you're surprised as combat starts.
+    type: single
+    prompt: What does being surprised do to you?
+    options:
+      - id: dis-init
+        text: You have Disadvantage on your Initiative roll.
+        correct: true
+        why: That's the 2024 surprise rule.
+      - id: lose-turn
+        text: You lose your first turn.
+        correct: false
+        why: That was the 2014 rule. Now you just roll Initiative with Disadvantage.
+      - id: no-reaction
+        text: You can't take Reactions until your first turn.
+        correct: false
+        why: That was part of the old surprise rules, not 2024.
+    takeaway: Surprised = Disadvantage on Initiative. You don't lose a turn.
+    refs: [surprise, initiative]
+
+  - id: init-tie
+    status: draft
+    title: Tied with the ogre
+    situation: >-
+      You and an ogre both get 14 for Initiative.
+    type: single
+    prompt: Who goes first?
+    options:
+      - id: dm
+        text: The DM decides.
+        correct: true
+        why: When a player character and a monster tie, the DM decides the order.
+      - id: higher-dex
+        text: Whoever has the higher Dexterity score
+        correct: false
+        why: That's a common house rule, not the core rule.
+      - id: player
+        text: The player always goes first.
+        correct: false
+        why: The DM decides ties between characters and monsters.
+    takeaway: Ties between PCs are decided by the players, and anything involving monsters by the DM.
+    refs: [initiative]
+
+  - id: init-invisible
+    status: draft
+    title: Unseen at the start
+    situation: >-
+      You're Invisible when combat begins and everyone rolls Initiative.
+    type: single
+    prompt: How do you roll?
+    options:
+      - id: adv
+        text: With Advantage
+        correct: true
+        why: The Invisible condition gives Advantage on Initiative.
+      - id: normal
+        text: Normally
+        correct: false
+        why: Invisible creatures roll Initiative with Advantage.
+    takeaway: Invisible = Advantage on Initiative. Incapacitated = Disadvantage.
+    refs: [initiative, invisible]

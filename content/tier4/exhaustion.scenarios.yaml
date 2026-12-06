@@ -1,0 +1,73 @@
+# Table Ready — scenarios: Exhaustion
+# Version: 0.1.0 | Updated: 2026-12-05 15:50 EST
+topic: exhaustion
+scenarios:
+  - id: exh-level3
+    status: draft
+    title: Bone-tired
+    situation: >-
+      After two days without water, you have 3 levels of Exhaustion. Your normal Speed is 30 feet
+      and your normal attack bonus is +5.
+    card:
+      - { label: Exhaustion, value: 3 }
+      - { label: Speed, value: 30 ft (normal) }
+      - { label: Attack bonus, value: "+5 (normal)" }
+    type: single
+    prompt: What are your attack bonus and Speed now?
+    options:
+      - id: correct
+        text: Attack −1 (+5 − 6), Speed 15 feet
+        correct: true
+        why: Each level is −2 to D20 Tests and −5 feet of Speed. At level 3 that's −6 and −15 feet.
+      - id: disadv
+        text: Attacks with Disadvantage, Speed halved
+        correct: false
+        why: That's how the 2014 rules worked. The 2024 rules use flat penalties per level.
+      - id: minus3
+        text: Attack +2 (+5 − 3), Speed 15 feet
+        correct: false
+        why: The penalty is 2 per level, so −6 at level 3.
+    takeaway: Exhaustion = −2 per level to d20 rolls and −5 feet per level to Speed. Level 6 is death.
+    refs: [exhaustion]
+
+  - id: exh-damage
+    status: draft
+    title: Does it hurt my damage?
+    situation: >-
+      You have 2 levels of Exhaustion. You hit with your greataxe and roll damage.
+    type: single
+    prompt: Does Exhaustion reduce your damage roll?
+    options:
+      - id: no
+        text: No. It only affects D20 Tests (and your Speed).
+        correct: true
+        why: Damage rolls aren't D20 Tests.
+      - id: yes
+        text: Yes, by 4
+        correct: false
+        why: The −2 per level only applies to ability checks, attack rolls and saving throws.
+    takeaway: Exhaustion doesn't touch damage rolls.
+    refs: [exhaustion]
+
+  - id: exh-rest
+    status: draft
+    title: A night's sleep
+    situation: >-
+      You have 4 levels of Exhaustion and finish a Long Rest. You have food and water.
+    type: single
+    prompt: How many levels do you have now?
+    options:
+      - id: three
+        text: "3"
+        correct: true
+        why: A Long Rest removes one level.
+      - id: zero
+        text: "0"
+        correct: false
+        why: Only one level comes off per Long Rest.
+      - id: two
+        text: "2"
+        correct: false
+        why: It's one level per Long Rest, not two.
+    takeaway: Long Rest = −1 Exhaustion level.
+    refs: [exhaustion, long-rest]

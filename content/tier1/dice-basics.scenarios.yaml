@@ -1,0 +1,108 @@
+# Table Ready — scenarios: The Dice
+# Version: 0.1.0 | Updated: 2026-12-06 10:05 EST
+topic: dice-basics
+scenarios:
+  - id: b-dice-2d6-plus3
+    status: draft
+    title: Two dice and a plus
+    situation: >-
+      Your sheet says your greatsword does 2d6 + 3 damage. You roll two six-sided dice and get a 4 and a 5.
+    card:
+      - { label: Damage, value: 2d6 + 3 }
+      - { label: Dice rolled, value: 4 and 5 }
+    type: single
+    prompt: How much damage is that?
+    options:
+      - id: twelve
+        text: "12"
+        correct: true
+        why: Add both dice, then the bonus. 4 + 5 + 3 = 12.
+      - id: nine
+        text: "9"
+        correct: false
+        why: That's just the dice. Don't forget the + 3.
+      - id: twentyseven
+        text: "27"
+        correct: false
+        why: You add the dice together. You don't multiply them.
+      - id: eight
+        text: "8"
+        correct: false
+        why: You roll two dice and add both, then add 3. Picking one die (5 + 3) leaves the other die out.
+    takeaway: Roll all the dice, add them together, then add the number after the +.
+    refs: [dice-notation]
+
+  - id: b-dice-which-die
+    status: draft
+    title: Pick the right die
+    situation: >-
+      The DM says, "Roll to see if you can climb the cliff." Your dice bag has a d4, d6, d8, d10, d12 and d20.
+    type: single
+    prompt: Which die do you pick up?
+    options:
+      - id: d20
+        text: The d20
+        correct: true
+        why: Rolls to see whether you succeed almost always use a d20.
+      - id: d6
+        text: The d6
+        correct: false
+        why: d6s are usually for damage. "Do I succeed?" rolls use the d20.
+      - id: d10
+        text: The d10
+        correct: false
+        why: The d10 is for damage and percentages. Success rolls use the d20.
+    takeaway: 'When the DM asks "Do I succeed?", roll a d20.'
+    refs: [dice-notation, meet-or-beat]
+
+  - id: b-dice-1d8
+    status: draft
+    title: Reading the sheet
+    situation: >-
+      Your sheet lists your longsword damage as 1d8 + 2.
+    card:
+      - { label: Longsword damage, value: 1d8 + 2 }
+    type: single
+    prompt: What do you roll?
+    options:
+      - id: one-d8
+        text: One eight-sided die, then add 2
+        correct: true
+        why: The 1 means one die, d8 means eight sides, and + 2 is added to the result.
+      - id: eight-d1
+        text: Eight dice, then add 2
+        correct: false
+        why: The number before the d is how many dice. The number after it is how many sides.
+      - id: one-d8-two
+        text: One d8 and one d2
+        correct: false
+        why: A + 2 is a flat number you add. It's not a die.
+    takeaway: In "1d8 + 2", 1 is how many dice, d8 is the kind of die, and + 2 is added afterward.
+    refs: [dice-notation]
+
+  - id: b-dice-percentile
+    status: draft
+    title: Rolling a hundred
+    situation: >-
+      The DM asks for a d100 roll. You roll two ten-sided dice. The one you picked as the tens die
+      shows 4, and the ones die shows 7.
+    card:
+      - { label: Tens die, value: "4" }
+      - { label: Ones die, value: "7" }
+    type: single
+    prompt: What did you roll?
+    options:
+      - id: fortyseven
+        text: "47"
+        correct: true
+        why: The tens die gives the 40 and the ones die gives the 7.
+      - id: eleven
+        text: "11"
+        correct: false
+        why: For a d100 you don't add the dice. One is the tens digit and one is the ones digit.
+      - id: seventyfour
+        text: "74"
+        correct: false
+        why: You said which die was the tens before rolling. That die showed 4, so it's 47.
+    takeaway: d100 = two d10s, one for the tens and one for the ones. Both 0 = 100.
+    refs: [percentile-dice]

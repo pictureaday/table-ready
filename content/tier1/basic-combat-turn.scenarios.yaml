@@ -1,0 +1,119 @@
+# Table Ready — scenarios: Your First Combat Turn
+# Version: 0.1.0 | Updated: 2026-12-06 10:05 EST
+topic: basic-combat-turn
+scenarios:
+  - id: b-turn-initiative
+    status: draft
+    title: Who goes first?
+    situation: >-
+      Bandits leap out of the trees! The DM says, "Roll Initiative." Your Initiative total is 14, your
+      friend's is 9, and the DM says the bandits got 12.
+    card:
+      - { label: You, value: "14" }
+      - { label: Your friend, value: "9" }
+      - { label: Bandits, value: "12" }
+    type: single
+    prompt: What's the turn order?
+    options:
+      - id: right
+        text: You, then the bandits, then your friend
+        correct: true
+        why: Turns go from the highest Initiative to the lowest. 14, then 12, then 9.
+      - id: players-first
+        text: You, then your friend, then the bandits
+        correct: false
+        why: Players don't automatically go first. The order follows the numbers.
+      - id: lowest
+        text: Your friend, then the bandits, then you
+        correct: false
+        why: Highest goes first, not lowest.
+    takeaway: Initiative sets the turn order, from highest to lowest.
+    refs: [combat-round]
+
+  - id: b-turn-move-attack
+    status: draft
+    title: Close the distance
+    situation: >-
+      It's your turn. A skeleton is 20 feet away. You have a sword and want to hit it.
+    card:
+      - { label: Speed, value: 30 ft }
+      - { label: Sword, value: "+5 to hit" }
+    type: turn
+    prompt: Build your turn.
+    slots:
+      - name: Movement
+        options:
+          - id: move-20
+            text: Move 20 feet to the skeleton
+            legal: true
+            why: 20 feet is within your 30-foot Speed.
+          - id: move-0
+            text: Stay where you are
+            legal: true
+            why: You can always skip moving. But you'll be too far away to hit it with a sword.
+      - name: Action
+        options:
+          - id: attack
+            text: Attack the skeleton with your sword
+            legal: true
+            why: Attack is your one action this turn. You need to be next to it to use a sword.
+          - id: attack-twice
+            text: Attack the skeleton twice
+            legal: false
+            why: The Attack action gives you one attack at level 1. Some characters get more later.
+    conflicts:
+      - options: [move-0, attack]
+        why: A sword only reaches things right next to you. The skeleton is 20 feet away, so you need to move first.
+    takeaway: On your turn, move up to your Speed and take one action, like Attack.
+    refs: [combat-round, speed]
+
+  - id: b-turn-too-far
+    status: draft
+    title: Out of reach
+    situation: >-
+      It's your turn. An archer stands 45 feet away on the far side of the room. You only have a mace.
+    card:
+      - { label: Speed, value: 30 ft }
+      - { label: Mace, value: "+4 to hit" }
+    type: single
+    prompt: What can you do this turn?
+    options:
+      - id: move-30
+        text: Move 30 feet toward the archer. You can't reach it this turn.
+        correct: true
+        why: Your Speed is 30 feet, so you end 15 feet short. You'll get there next turn. (The Dash action can double your move. That's in Tier 2.)
+      - id: move-45
+        text: Move all 45 feet and hit it with your mace
+        correct: false
+        why: You can only move up to your Speed, 30 feet, on a normal turn.
+      - id: throw
+        text: Attack it with your mace from where you stand
+        correct: false
+        why: A mace only hits creatures right next to you.
+    takeaway: You can only move up to your Speed on a normal turn.
+    refs: [speed, combat-round]
+
+  - id: b-turn-attack-then-move
+    status: draft
+    title: Hit and step back
+    situation: >-
+      A zombie is right next to you. You want to hit it and then back away 10 feet toward your friends.
+    card:
+      - { label: Speed, value: 30 ft }
+    type: single
+    prompt: Is that allowed?
+    options:
+      - id: yes
+        text: Yes. You can act first and move afterward.
+        correct: true
+        why: You can move before or after your action, in either order.
+      - id: no-move-first
+        text: No. You must always move before you act.
+        correct: false
+        why: There's no required order. Act first, move first, or skip either one.
+      - id: no-one-thing
+        text: No. You can only move OR attack each turn.
+        correct: false
+        why: You get both on your turn, movement and one action.
+    takeaway: Move and act in whatever order you like.
+    refs: [combat-round]

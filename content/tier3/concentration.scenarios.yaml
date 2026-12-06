@@ -1,0 +1,136 @@
+# Table Ready — scenarios: Concentration
+# Version: 0.1.0 | Updated: 2026-12-05 15:35 EST
+topic: concentration
+scenarios:
+  - id: conc-dc-26
+    status: draft
+    title: Hit while holding the spell
+    situation: >-
+      You're concentrating on a spell when a troll claws you for 26 damage.
+    card:
+      - { label: Concentrating, value: "Yes" }
+      - { label: Damage taken, value: 26 }
+    type: single
+    prompt: What's the DC of your Constitution save to keep Concentration?
+    options:
+      - id: thirteen
+        text: "13"
+        correct: true
+        why: Half of 26 is 13, which is higher than 10.
+      - id: ten
+        text: "10"
+        correct: false
+        why: 10 is the minimum. Half the damage (13) is higher, so it's used.
+      - id: twentysix
+        text: "26"
+        correct: false
+        why: The DC is half the damage, not the full amount.
+    takeaway: Concentration DC = the higher of 10 or half the damage, up to a maximum of 30.
+    refs: [concentration-rule]
+
+  - id: conc-two-arrows
+    status: draft
+    title: A volley of arrows
+    situation: >-
+      Two goblin arrows hit you on the same turn, for 8 and 6 damage, while you're concentrating.
+    type: single
+    prompt: What saving throws do you make?
+    options:
+      - id: two-ten
+        text: Two separate DC 10 saves
+        correct: true
+        why: Each source of damage needs its own save, and half of 8 or 6 is below 10.
+      - id: one-ten
+        text: One DC 10 save for the 14 total
+        correct: false
+        why: Each separate source of damage needs a separate save.
+      - id: none
+        text: None, because each hit is under 10 damage.
+        correct: false
+        why: Any damage triggers a save. 10 is just the minimum DC.
+    takeaway: One Concentration save per source of damage.
+    refs: [concentration-rule]
+
+  - id: conc-turn
+    status: draft
+    title: Keeping the spell up
+    situation: >-
+      You're concentrating on a spell that's holding enemies in place. It's your turn. You have
+      spell slots left and a dagger.
+    card:
+      - { label: Concentrating, value: "Yes" }
+    type: turn
+    prompt: Build your turn without losing the spell.
+    slots:
+      - name: Action
+        options:
+          - id: cantrip
+            text: Cast an attack cantrip
+            legal: true
+            why: Casting spells that don't need Concentration is fine.
+          - id: dagger
+            text: Throw your dagger
+            legal: true
+            why: Attacking doesn't affect Concentration.
+          - id: second-conc
+            text: Cast a second Concentration spell and keep both going
+            legal: false
+            why: You can only concentrate on one spell. The first one would end.
+      - name: Bonus Action
+        options:
+          - id: none
+            text: Nothing
+            legal: true
+            why: Fine.
+          - id: bonus-heal
+            text: Cast a leveled Bonus Action healing spell that doesn't need Concentration
+            legal: true
+            why: Legal with Concentration, as long as it's your only slot this turn.
+    takeaway: Concentration only limits other Concentration spells. Attack and cast normally otherwise.
+    refs: [concentration-rule, one-slot-per-turn]
+
+  - id: conc-cap
+    status: draft
+    title: The dragon's breath
+    situation: >-
+      A dragon's breath hits you for 70 damage. You survive, barely, and you were concentrating.
+    type: single
+    prompt: What's the DC of your Constitution save?
+    options:
+      - id: thirty
+        text: "30"
+        correct: true
+        why: Half of 70 is 35, but the DC can't go above 30.
+      - id: thirtyfive
+        text: "35"
+        correct: false
+        why: The Concentration DC is capped at 30.
+      - id: auto
+        text: There's no save. Taking that much damage ends Concentration automatically.
+        correct: false
+        why: You still get a save. It's just DC 30.
+    takeaway: The Concentration save DC is capped at 30.
+    refs: [concentration-rule]
+
+  - id: conc-knocked-out
+    status: draft
+    title: Dropped to zero
+    situation: >-
+      You're concentrating, and an ogre's club drops you to 0 HP.
+    type: single
+    prompt: What happens to your spell?
+    options:
+      - id: ends
+        text: It ends. You're Unconscious, which means Incapacitated.
+        correct: true
+        why: Being Incapacitated ends Concentration, with no save.
+      - id: save
+        text: Make a Constitution save as normal.
+        correct: false
+        why: Unconscious includes Incapacitated, so Concentration ends automatically.
+      - id: continues
+        text: It continues until your death saves fail.
+        correct: false
+        why: Concentration ends as soon as you're Incapacitated.
+    takeaway: Incapacitated (including Unconscious) = Concentration ends.
+    refs: [concentration-rule, incapacitated]

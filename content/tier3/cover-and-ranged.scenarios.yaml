@@ -1,0 +1,104 @@
+# Table Ready — scenarios: Cover and Ranged Attacks
+# Version: 0.1.0 | Updated: 2026-12-05 15:35 EST
+topic: cover-and-ranged
+scenarios:
+  - id: cover-stack
+    status: draft
+    title: Wall plus goblin
+    situation: >-
+      You shoot at a goblin crouched behind a low wall. Another goblin is also standing between
+      you and your target. Your target's normal AC is 15.
+    card:
+      - { label: Target AC, value: 15 }
+      - { label: Between you, value: Low wall + another goblin }
+    type: single
+    prompt: What AC do you need to hit?
+    options:
+      - id: seventeen
+        text: "17"
+        correct: true
+        why: Both give Half Cover, and cover doesn't stack, so it's +2.
+      - id: nineteen
+        text: "19"
+        correct: false
+        why: Two sources of Half Cover don't add up to +4.
+      - id: twenty
+        text: 20 (Three-Quarters Cover)
+        correct: false
+        why: Two Half Covers don't upgrade to Three-Quarters.
+    takeaway: Cover doesn't stack. Use the single best degree.
+    refs: [cover]
+
+  - id: ranged-in-melee
+    status: draft
+    title: The orc in your face
+    situation: >-
+      You're a wizard. An orc is right next to you, can see you and isn't Incapacitated. You want
+      to deal with a cultist 30 feet away.
+    card:
+      - { label: Adjacent, value: Orc (alert) }
+    type: multi
+    prompt: Which of these attacks would have Disadvantage? Choose all that apply.
+    options:
+      - id: spell-attack
+        text: A cantrip that makes a ranged spell attack against the cultist
+        correct: true
+        why: Ranged attack rolls with an alert enemy within 5 feet have Disadvantage, even ranged spell attacks.
+      - id: crossbow
+        text: A light crossbow shot at the cultist
+        correct: true
+        why: It's a ranged attack roll with an enemy within 5 feet.
+      - id: save-spell
+        text: A spell that forces the cultist to make a Dexterity saving throw
+        correct: false
+        why: No attack roll, so there's no Disadvantage.
+      - id: melee-orc
+        text: A dagger stab at the orc
+        correct: false
+        why: Melee attacks aren't affected.
+    takeaway: Ranged attack rolls (weapons or spells) have Disadvantage with an alert enemy within 5 feet. Save spells don't.
+    refs: [ranged-in-melee]
+
+  - id: ranged-incapacitated
+    status: draft
+    title: The stunned guard
+    situation: >-
+      A guard next to you is Stunned. You want to fire your shortbow at an archer on the wall.
+    card:
+      - { label: Adjacent, value: Guard (Stunned) }
+    type: single
+    prompt: How do you roll?
+    options:
+      - id: normal
+        text: Normally
+        correct: true
+        why: Stunned includes Incapacitated. An Incapacitated enemy nearby doesn't cause Disadvantage.
+      - id: dis
+        text: With Disadvantage
+        correct: false
+        why: The nearby enemy must not be Incapacitated for the penalty to apply.
+    takeaway: The ranged-up-close penalty only applies if the nearby enemy can see you and isn't Incapacitated.
+    refs: [ranged-in-melee, incapacitated]
+
+  - id: cover-total
+    status: draft
+    title: Behind the pillar
+    situation: >-
+      A cultist has stepped completely behind a thick stone pillar. You can't see any part of it.
+    type: single
+    prompt: Can you target it with a weapon attack or a spell that targets one creature?
+    options:
+      - id: no
+        text: No. It has Total Cover.
+        correct: true
+        why: Creatures with Total Cover can't be targeted directly.
+      - id: dis
+        text: Yes, with Disadvantage
+        correct: false
+        why: Total Cover stops targeting entirely.
+      - id: plus5
+        text: Yes, against +5 AC
+        correct: false
+        why: +5 is Three-Quarters Cover. Total Cover blocks targeting.
+    takeaway: Total Cover = can't be targeted directly (an area effect can still reach it).
+    refs: [cover]

@@ -1,0 +1,41 @@
+# Table Ready — files git should never track
+# Version: 0.2.0 | Updated: 2026-12-06 10:45 EST
+
+# Secrets: real settings live in .env. Only the template is committed.
+.env
+.env.*
+!.env.example
+
+# Editor backups, swap and undo files (these can hold copies of .env!)
+*~
+*.swp
+*.swo
+*.un~
+\#*\#
+.#*
+
+# Dependencies and build output
+node_modules/
+build/
+.svelte-kit/
+/package/
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
+
+# Generated review page (npm run content:review)
+content-review.html
+
+# Tests and coverage
+coverage/
+test-results/
+playwright-report/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS and IDE clutter
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

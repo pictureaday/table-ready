@@ -1,0 +1,135 @@
+# Table Ready — scenarios: Weapon Mastery
+# Version: 0.1.0 | Updated: 2026-12-05 15:40 EST
+topic: weapon-mastery
+scenarios:
+  - id: wm-graze
+    status: draft
+    title: The glancing blow
+    situation: >-
+      You're a Fighter with mastery of the greatsword (Graze). Strength +4. Your swing at a
+      bandit misses.
+    card:
+      - { label: Weapon, value: Greatsword (Graze) }
+      - { label: Strength, value: "+4" }
+    type: single
+    prompt: What happens?
+    options:
+      - id: four
+        text: The bandit takes 4 slashing damage anyway.
+        correct: true
+        why: Graze deals damage equal to the ability modifier you used, even on a miss.
+      - id: half
+        text: The bandit takes half your normal damage.
+        correct: false
+        why: Graze deals just your ability modifier, not half damage.
+      - id: nothing
+        text: Nothing. Masteries only work on a hit.
+        correct: false
+        why: Graze is the one mastery that triggers on a miss.
+    takeaway: Graze = damage equal to your ability modifier on a miss.
+    refs: [weapon-mastery-properties]
+
+  - id: wm-nick
+    status: draft
+    title: Nick frees your Bonus Action
+    situation: >-
+      You're a level 1 Fighter with mastery of the scimitar (Nick). You wield a scimitar and a
+      dagger (both Light). You also have Second Wind, which uses a Bonus Action.
+    card:
+      - { label: Weapons, value: Scimitar (Nick) + dagger }
+      - { label: Features, value: Second Wind (Bonus Action) }
+    type: turn
+    prompt: Build your turn.
+    slots:
+      - name: Action
+        options:
+          - id: nick
+            text: Attack with the scimitar, plus the dagger's extra attack as part of the Attack action (Nick)
+            legal: true
+            why: Nick moves the Light extra attack into the Attack action, once per turn.
+          - id: nick-twice
+            text: Attack with the scimitar, plus two extra dagger attacks via Nick
+            legal: false
+            why: Nick only works once per turn.
+      - name: Bonus Action
+        options:
+          - id: second-wind
+            text: Use Second Wind
+            legal: true
+            why: Your Bonus Action is still free because Nick used the Attack action instead.
+          - id: third
+            text: Another Light-weapon extra attack
+            legal: false
+            why: You only get the Light extra attack once. Nick already used it.
+    takeaway: Nick puts the Light extra attack inside the Attack action, which frees your Bonus Action.
+    refs: [weapon-mastery-properties, two-weapon-fighting]
+
+  - id: wm-vex
+    status: draft
+    title: Setting up the next shot
+    situation: >-
+      You're a Rogue with mastery of the shortbow (Vex). You hit a goblin and deal damage.
+    type: single
+    prompt: What does Vex give you?
+    options:
+      - id: adv-next
+        text: Advantage on your next attack roll against that goblin before the end of your next turn
+        correct: true
+        why: That's Vex. Hit and deal damage, and your next attack on that creature has Advantage.
+      - id: adv-all
+        text: Advantage on all attacks against any creature until your next turn
+        correct: false
+        why: It's one attack, against the same creature.
+      - id: ally-adv
+        text: Your allies have Advantage against that goblin.
+        correct: false
+        why: Vex benefits only you.
+    takeaway: Vex = Advantage on your next attack against the same creature.
+    refs: [weapon-mastery-properties]
+
+  - id: wm-topple-dc
+    status: draft
+    title: Topple the cultist
+    situation: >-
+      You hit a cultist with your battleaxe (Topple). You used Strength (+3) and your
+      proficiency bonus is +2.
+    type: single
+    prompt: What saving throw does the cultist make?
+    options:
+      - id: con13
+        text: Constitution save, DC 13, or fall Prone
+        correct: true
+        why: Topple DC = 8 + the ability modifier you used + proficiency bonus, and it's a Constitution save.
+      - id: dex13
+        text: Dexterity save, DC 13
+        correct: false
+        why: Topple uses a Constitution save.
+      - id: auto
+        text: None. It's automatically knocked Prone.
+        correct: false
+        why: The target gets a Constitution save.
+    takeaway: Topple = Constitution save (8 + ability mod + proficiency) or fall Prone.
+    refs: [weapon-mastery-properties]
+
+  - id: wm-push-size
+    status: draft
+    title: Pushing the giant
+    situation: >-
+      Your warhammer (Push) hits a Huge giant.
+    type: single
+    prompt: Can you push it 10 feet away?
+    options:
+      - id: no
+        text: No. Push only works on Large or smaller creatures.
+        correct: true
+        why: Huge is too big for Push.
+      - id: five
+        text: Yes, but only 5 feet
+        correct: false
+        why: There's no reduced push. It simply doesn't work on Huge creatures.
+      - id: yes
+        text: Yes
+        correct: false
+        why: Push requires the target to be Large or smaller.
+    takeaway: Push = up to 10 feet straight away, on Large or smaller targets.
+    refs: [weapon-mastery-properties]

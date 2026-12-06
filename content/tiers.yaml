@@ -1,0 +1,50 @@
+# Table Ready — tier and topic order
+# Version: 0.2.0 | Updated: 2026-12-06 09:45 EST
+# Topics appear in the app in the order listed. Each id needs a matching
+# tierN/<id>.md lesson and (optionally) tierN/<id>.scenarios.yaml file.
+tiers:
+  - n: 1
+    title: First Steps
+    tagline: Never played? Start here. Dice, your character sheet and your very first rolls.
+    topics:
+      - how-play-works
+      - dice-basics
+      - character-sheet-basics
+      - basic-ability-check
+      - basic-attack-roll
+      - basic-saving-throw
+      - basic-combat-turn
+      - basic-taking-damage
+  - n: 2
+    title: Every Session
+    tagline: The rules that come up at every table, every night.
+    topics:
+      - d20-tests
+      - your-turn
+      - actions
+      - attacking
+      - hit-points-and-dying
+      - resting
+  - n: 3
+    title: Most Sessions
+    tagline: Conditions, spellcasting and combat options you'll meet often.
+    topics:
+      - conditions
+      - movement-and-opportunity-attacks
+      - grapple-and-shove
+      - spellcasting
+      - concentration
+      - cover-and-ranged
+      - two-weapon-fighting
+      - weapon-mastery
+      - heroic-inspiration
+  - n: 4
+    title: Rare but Real
+    tagline: Edge cases that stump tables when they finally show up.
+    topics:
+      - exhaustion
+      - vision-and-light
+      - initiative-and-surprise
+      - falling-and-suffocating
+      - underwater-and-mounted
+      - exploration-extras

@@ -1,0 +1,147 @@
+# Table Ready — scenarios: Rolling the d20
+# Version: 0.1.0 | Updated: 2026-12-05 14:50 EST
+topic: d20-tests
+scenarios:
+  - id: d20-adv-dis-cancel
+    status: draft
+    title: Too many reasons
+    situation: >-
+      You're Poisoned, so your attack rolls have Disadvantage. The orc in front of you
+      is Prone, and your ally used the Help action on it, so you have two separate
+      sources of Advantage against it.
+    card:
+      - { label: Advantage sources, value: "2 (Prone target, Help)" }
+      - { label: Disadvantage sources, value: "1 (Poisoned)" }
+    type: single
+    prompt: How do you roll your attack?
+    options:
+      - id: one-die
+        text: Roll one d20. Advantage and Disadvantage cancel out.
+        correct: true
+        why: If you have any Advantage and any Disadvantage, they cancel, no matter how many of each you have.
+      - id: adv
+        text: Roll with Advantage, because two sources outweigh one.
+        correct: false
+        why: Sources aren't counted against each other. Having both, in any numbers, means a single d20.
+      - id: three-dice
+        text: Roll three d20s and take the highest.
+        correct: false
+        why: Advantage never adds more dice. Multiple sources still give only two dice, and here it's cancelled anyway.
+    takeaway: Advantage + Disadvantage = one d20, regardless of how many sources of each.
+    refs: [advantage-disadvantage]
+
+  - id: d20-nat20-attack
+    status: draft
+    title: The dragon's scales
+    situation: >-
+      You swing your warhammer at an ancient construct with AC 25. Your attack bonus is +5.
+      The die shows a 20.
+    card:
+      - { label: Your attack bonus, value: "+5" }
+      - { label: Target AC, value: 25 }
+      - { label: Die result, value: "20 (total 25)" }
+    type: single
+    prompt: What happens?
+    options:
+      - id: crit
+        text: It hits, and it's a Critical Hit.
+        correct: true
+        why: A natural 20 on an attack roll always hits and is a Critical Hit, whatever the target's AC.
+      - id: hit-no-crit
+        text: It hits because 25 meets AC 25, but it's not a Critical Hit.
+        correct: false
+        why: Any natural 20 on an attack roll is a Critical Hit.
+      - id: miss
+        text: It misses. You'd need a 26 to beat AC 25.
+        correct: false
+        why: You only need to meet the AC, not beat it. And a natural 20 hits anyway.
+    takeaway: Natural 20 on an attack roll = automatic hit and a Critical Hit.
+    refs: [critical-hit, attack-roll]
+
+  - id: d20-nat20-check
+    status: draft
+    title: Scaling the cliff
+    situation: >-
+      The DM sets a DC 25 Strength (Athletics) check to climb a slick, overhanging cliff.
+      Your Athletics modifier is +2. You roll a natural 20.
+    card:
+      - { label: Athletics modifier, value: "+2" }
+      - { label: DC, value: 25 }
+      - { label: Die result, value: "20 (total 22)" }
+    type: single
+    prompt: Do you make the climb?
+    options:
+      - id: fail
+        text: No. Your total of 22 is below DC 25.
+        correct: true
+        why: Natural 20s have no automatic effect on ability checks. Only the total matters.
+      - id: success
+        text: Yes. A natural 20 always succeeds.
+        correct: false
+        why: That's only true for attack rolls. Ability checks and saving throws use the total.
+      - id: crit-success
+        text: Yes, with a "critical success" bonus effect.
+        correct: false
+        why: The core rules have no critical success for ability checks.
+    takeaway: Natural 20s only auto-succeed on attack rolls, not on ability checks or saving throws.
+    refs: [ability-check, critical-hit]
+
+  - id: d20-meet-dc
+    status: draft
+    title: Forcing the gate
+    situation: >-
+      You're a level 5 Fighter with Strength 16, proficient in Athletics. The DM asks for a
+      DC 15 Strength (Athletics) check to shove open a rusted gate. You roll a 9.
+    card:
+      - { label: Level, value: 5 }
+      - { label: Strength, value: "16" }
+      - { label: Athletics, value: Proficient }
+    type: single
+    prompt: What's your total, and does it work?
+    options:
+      - id: fifteen-success
+        text: 15. Success.
+        correct: true
+        why: Strength 16 gives +3, and proficiency at level 5 is +3, so 9 + 6 = 15. Meeting the DC is a success.
+      - id: fifteen-fail
+        text: 15. Failure, because you need to beat the DC.
+        correct: false
+        why: Meeting the DC is enough. Ties go to the roller.
+      - id: fourteen
+        text: 14. Failure.
+        correct: false
+        why: Proficiency at levels 5–8 is +3, not +2. Strength 16 is +3. Total 9 + 3 + 3 = 15.
+      - id: twentyfive
+        text: 25. Success. You add your Strength score.
+        correct: false
+        why: You add the ability modifier (+3), not the score (16).
+    takeaway: Add your modifier and proficiency bonus. Meeting the DC counts as success.
+    refs: [ability-modifier, proficiency-bonus, difficulty-class]
+
+  - id: d20-passive-perception
+    status: draft
+    title: Something in the fog
+    situation: >-
+      You're walking watch through light fog, which makes the area Lightly Obscured and gives
+      Disadvantage on Wisdom (Perception) checks that rely on sight. Your Perception modifier
+      is +4. A goblin scout is creeping past, and the DM checks your Passive Perception.
+    card:
+      - { label: Perception modifier, value: "+4" }
+      - { label: Conditions, value: Lightly Obscured (Disadvantage on sight) }
+    type: single
+    prompt: What is your Passive Perception right now?
+    options:
+      - id: nine
+        text: "9"
+        correct: true
+        why: Passive Perception is 10 + 4 = 14, and Disadvantage subtracts 5, so it's 9.
+      - id: fourteen
+        text: "14"
+        correct: false
+        why: That's your normal Passive Perception. Disadvantage applies to passive scores as −5.
+      - id: twelve
+        text: "12"
+        correct: false
+        why: Disadvantage on a passive score is −5, not −2.
+    takeaway: Passive score = 10 + modifiers. Advantage +5, Disadvantage −5.
+    refs: [passive-perception, advantage-disadvantage]

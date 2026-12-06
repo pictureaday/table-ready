@@ -1,0 +1,94 @@
+# Table Ready — scenarios: Falling, Jumping and Suffocating
+# Version: 0.1.0 | Updated: 2026-12-05 15:55 EST
+topic: falling-and-suffocating
+scenarios:
+  - id: fall-45
+    status: draft
+    title: Through the trapdoor
+    situation: >-
+      A trapdoor opens under you and you fall 45 feet onto stone.
+    type: single
+    prompt: What happens?
+    options:
+      - id: four
+        text: You take 4d6 bludgeoning damage and land Prone.
+        correct: true
+        why: 1d6 per full 10 feet (4), and you land Prone unless you take no damage.
+      - id: five
+        text: You take 5d6 bludgeoning damage and land Prone.
+        correct: false
+        why: Count only full 10-foot increments. 45 feet is 4.
+      - id: four-standing
+        text: You take 4d6 bludgeoning damage and land on your feet.
+        correct: false
+        why: You land Prone unless you avoid all the fall damage.
+    takeaway: Falling = 1d6 per 10 feet (max 20d6), and you land Prone.
+    refs: [falling]
+
+  - id: fall-max
+    status: draft
+    title: Off the cliff
+    situation: >-
+      You're thrown off a 300-foot cliff.
+    type: single
+    prompt: How much fall damage do you roll?
+    options:
+      - id: twenty
+        text: 20d6
+        correct: true
+        why: Fall damage is capped at 20d6.
+      - id: thirty
+        text: 30d6
+        correct: false
+        why: The maximum is 20d6.
+    takeaway: Fall damage maxes out at 20d6.
+    refs: [falling]
+
+  - id: breath-hold
+    status: draft
+    title: Underwater tunnel
+    situation: >-
+      You need to swim through a flooded tunnel. Your Constitution modifier is +2.
+    type: single
+    prompt: How long can you hold your breath?
+    options:
+      - id: three
+        text: 3 minutes
+        correct: true
+        why: 1 + your Constitution modifier minutes, so 1 + 2 = 3.
+      - id: two
+        text: 2 minutes
+        correct: false
+        why: It's 1 + your Con modifier.
+      - id: rounds
+        text: 3 rounds
+        correct: false
+        why: It's measured in minutes, not rounds.
+    takeaway: Hold breath = 1 + Con modifier minutes (minimum 30 seconds).
+    refs: [suffocating]
+
+  - id: jump-long
+    status: draft
+    title: The chasm
+    situation: >-
+      A 12-foot-wide chasm blocks the path. Your Strength score is 15 and you have room for a
+      running start.
+    card:
+      - { label: Strength, value: "15 (+2)" }
+    type: single
+    prompt: Can you jump it?
+    options:
+      - id: yes-run
+        text: Yes, with at least a 10-foot run-up, you can long jump 15 feet.
+        correct: true
+        why: With a running start, your long jump is your Strength score in feet.
+      - id: no
+        text: No. You can only jump 3 + Strength modifier feet.
+        correct: false
+        why: That's the high jump formula.
+      - id: standing
+        text: Yes, even from a standing start.
+        correct: false
+        why: A standing long jump is half your Strength score, or 7 feet. Not enough.
+    takeaway: Long jump = Strength score in feet with a running start, half standing.
+    refs: [jumping]

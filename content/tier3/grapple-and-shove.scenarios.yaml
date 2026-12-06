@@ -1,0 +1,145 @@
+# Table Ready — scenarios: Grapple and Shove
+# Version: 0.1.0 | Updated: 2026-12-05 15:25 EST
+topic: grapple-and-shove
+scenarios:
+  - id: grap-dc
+    status: draft
+    title: Grabbing the thief
+    situation: >-
+      You're level 3 with Strength 16. You try to grapple a fleeing thief with an Unarmed Strike.
+    card:
+      - { label: Strength, value: "16 (+3)" }
+      - { label: Proficiency bonus, value: "+2" }
+    type: single
+    prompt: How is it resolved?
+    options:
+      - id: save13
+        text: The thief makes a Strength or Dexterity save (their choice) against DC 13.
+        correct: true
+        why: 8 + 3 (Str) + 2 (proficiency) = 13, and the target picks Strength or Dexterity.
+      - id: attack-roll
+        text: You make an attack roll against the thief's AC.
+        correct: false
+        why: In the 2024 rules, grappling uses the target's saving throw, not an attack roll.
+      - id: contest
+        text: Your Athletics check against the thief's Acrobatics check
+        correct: false
+        why: That's the old 2014 rule. Now the target makes a saving throw against your DC.
+      - id: str-only
+        text: The thief makes a Strength save against DC 13.
+        correct: false
+        why: The target chooses Strength or Dexterity.
+    takeaway: Grapple/Shove DC = 8 + Str mod + proficiency bonus, and the target saves with Str or Dex (its choice).
+    refs: [grapple, unarmed-strike]
+
+  - id: grap-extra-attack
+    status: draft
+    title: Grab and stab
+    situation: >-
+      You're a level 5 Fighter (Extra Attack) with a shortsword in one hand and the other hand
+      free. A cultist is next to you. Nothing grants you a Bonus Action.
+    card:
+      - { label: Level, value: 5 (Extra Attack) }
+      - { label: Hands, value: Shortsword + one free hand }
+    type: turn
+    prompt: Build your turn.
+    slots:
+      - name: Action
+        options:
+          - id: grab-stab
+            text: "Attack: Unarmed Strike to Grapple, then a shortsword attack"
+            legal: true
+            why: A grapple replaces one attack of the Attack action, so Extra Attack leaves the second for your sword.
+          - id: three
+            text: "Attack: Grapple, Shove Prone, then a shortsword attack"
+            legal: false
+            why: That's three attacks. Extra Attack gives two.
+          - id: grab-shove
+            text: "Attack: Grapple, then Shove Prone"
+            legal: true
+            why: Two attacks, both used as Unarmed Strikes. The classic pin.
+      - name: Bonus Action
+        options:
+          - id: none
+            text: Nothing
+            legal: true
+            why: Fine.
+          - id: bonus-shove
+            text: Shove as a Bonus Action
+            legal: false
+            why: Shove is an Unarmed Strike that replaces an attack. It isn't a Bonus Action unless a feature says so.
+    takeaway: Grapple and Shove each replace one attack in the Attack action.
+    refs: [grapple, shove, extra-attack]
+
+  - id: grap-size
+    status: draft
+    title: Shoving the giant
+    situation: >-
+      You're a Medium Fighter. You want to Shove a Huge hill giant off a ledge.
+    type: single
+    prompt: Can you?
+    options:
+      - id: no
+        text: No. The target can be at most one size larger than you.
+        correct: true
+        why: Medium → Large is one size up. Huge is two, so it's too big to shove or grapple.
+      - id: yes-dis
+        text: Yes, with Disadvantage
+        correct: false
+        why: There's no Disadvantage option. It's simply not allowed.
+      - id: yes
+        text: Yes. Size doesn't matter for a Shove.
+        correct: false
+        why: Grapple and Shove both require the target to be no more than one size larger.
+    takeaway: You can only Grapple or Shove targets up to one size larger than you.
+    refs: [shove, grapple]
+
+  - id: grap-escape
+    status: draft
+    title: Breaking free
+    situation: >-
+      A bugbear grappled you on its turn. Now it's your turn.
+    card:
+      - { label: Condition, value: Grappled }
+    type: single
+    prompt: How do you get free?
+    options:
+      - id: action-check
+        text: Use your action to make a Strength (Athletics) or Dexterity (Acrobatics) check against the bugbear's escape DC.
+        correct: true
+        why: Escaping a grapple takes your action and a check against the grappler's DC.
+      - id: walk
+        text: Just walk away. The grapple ends when you move.
+        correct: false
+        why: Grappled makes your Speed 0, so you can't walk away.
+      - id: bonus
+        text: Use a Bonus Action to make a Strength saving throw.
+        correct: false
+        why: Escaping costs your action and uses an ability check, not a save.
+    takeaway: Escape = your action + Athletics or Acrobatics check against the grapple DC.
+    refs: [grappled, grapple]
+
+  - id: grap-pin
+    status: draft
+    title: Pinned
+    situation: >-
+      Your Fighter grappled a cultist and then Shoved it Prone. On its turn, the cultist wants to stand up.
+    card:
+      - { label: Cultist, value: Grappled and Prone }
+    type: single
+    prompt: Can it stand?
+    options:
+      - id: no
+        text: No. Its Speed is 0, so it can't spend movement to stand.
+        correct: true
+        why: Standing costs half your Speed. Half of 0 is 0, and you can't stand with Speed 0.
+      - id: yes
+        text: Yes, it spends half its movement.
+        correct: false
+        why: Grappled makes its Speed 0, so it has no movement to spend.
+      - id: check
+        text: Only with a successful Athletics check
+        correct: false
+        why: It first has to escape the grapple. Then it can stand.
+    takeaway: Grappled + Prone = it can't stand up until it escapes the grapple.
+    refs: [grappled, prone]

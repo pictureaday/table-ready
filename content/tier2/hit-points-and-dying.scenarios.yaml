@@ -1,0 +1,173 @@
+# Table Ready — scenarios: Hit Points, Healing and Dying
+# Version: 0.1.0 | Updated: 2026-12-05 15:00 EST
+topic: hit-points-and-dying
+scenarios:
+  - id: hp-massive-damage
+    status: draft
+    title: The giant's haymaker
+    situation: >-
+      Your wizard has a 20 HP maximum and 6 HP left. A hill giant hits you for 28 damage.
+    card:
+      - { label: HP, value: 6 / 20 }
+      - { label: Incoming damage, value: 28 }
+    type: single
+    prompt: What happens?
+    options:
+      - id: dead
+        text: You die instantly.
+        correct: true
+        why: 6 damage takes you to 0, leaving 22. That's at least your HP maximum (20), so you die outright.
+      - id: unconscious
+        text: You drop to 0 HP and start making Death Saving Throws.
+        correct: false
+        why: That would happen only if the leftover damage were less than your HP maximum.
+      - id: one-fail
+        text: You drop to 0 HP with one Death Saving Throw failure.
+        correct: false
+        why: Leftover damage this large is instant death, not a failure.
+    takeaway: If damage left over after reaching 0 is at least your HP maximum, you die instantly.
+    refs: [instant-death, hit-points]
+
+  - id: hp-death-save-20
+    status: draft
+    title: A natural 20 at death's door
+    situation: >-
+      You're at 0 HP with 1 success and 2 failures. At the start of your turn, you roll your
+      Death Saving Throw and get a natural 20.
+    card:
+      - { label: HP, value: 0 }
+      - { label: Death saves, value: "1 success, 2 failures" }
+    type: single
+    prompt: What happens?
+    options:
+      - id: one-hp
+        text: You regain 1 HP and are conscious.
+        correct: true
+        why: A natural 20 on a Death Saving Throw restores 1 HP.
+      - id: two-success
+        text: You count two successes and become Stable.
+        correct: false
+        why: A natural 1 counts as two failures, but a natural 20 doesn't count as two successes. It gives you 1 HP.
+      - id: one-success
+        text: It's just one success.
+        correct: false
+        why: A natural 20 is special on Death Saving Throws.
+    takeaway: Death save natural 20 = regain 1 HP. Natural 1 = two failures.
+    refs: [death-saving-throw]
+
+  - id: hp-crit-at-zero
+    status: draft
+    title: Kicked while down
+    situation: >-
+      You're Unconscious at 0 HP with one Death Saving Throw failure. A goblin standing next to
+      you hits you with its scimitar.
+    card:
+      - { label: HP, value: 0 (Unconscious) }
+      - { label: Death saves, value: "0 successes, 1 failure" }
+    type: single
+    prompt: What happens?
+    options:
+      - id: die
+        text: You die. The hit is a Critical Hit, so it counts as two failures.
+        correct: true
+        why: Hits on an Unconscious creature from within 5 feet are Critical Hits, and a Critical Hit at 0 HP is two failures. 1 + 2 = 3.
+      - id: two-fails
+        text: You now have two failures.
+        correct: false
+        why: The hit is an automatic Critical Hit, which counts as two failures, not one.
+      - id: no-effect
+        text: Nothing. You're already at 0 HP.
+        correct: false
+        why: Taking damage at 0 HP always causes Death Saving Throw failures.
+    takeaway: Damage at 0 HP = 1 failure. Critical Hit = 2. Melee hits on Unconscious targets within 5 feet are Critical Hits.
+    refs: [death-saving-throw]
+
+  - id: hp-temp-stack
+    status: draft
+    title: Two shields of vigor
+    situation: >-
+      You have 5 Temporary HP from a feature. An ally's ability now gives you 8 Temporary HP.
+    card:
+      - { label: Temporary HP, value: 5 }
+    type: single
+    prompt: How many Temporary HP do you have?
+    options:
+      - id: eight
+        text: 8 (you choose to keep the new amount)
+        correct: true
+        why: Temporary HP don't stack. You keep whichever amount you choose, so you'd pick 8.
+      - id: thirteen
+        text: "13"
+        correct: false
+        why: Temporary HP from different sources never add together.
+      - id: five
+        text: 5 (the first amount stays)
+        correct: false
+        why: You get to choose, and 8 is better.
+    takeaway: Temporary HP don't stack. Pick the bigger amount.
+    refs: [temporary-hit-points]
+
+  - id: hp-stabilize
+    status: draft
+    title: Ally down
+    situation: >-
+      Your ally is at 0 HP and making Death Saving Throws, 5 feet from you. You're a Fighter with
+      no healing spells, but you carry a Healer's Kit. Your Second Wind feature heals only you.
+    card:
+      - { label: Gear, value: "Healer's Kit (3 uses)" }
+      - { label: Features, value: Second Wind (self only) }
+    type: turn
+    prompt: Build your turn to keep your ally alive.
+    slots:
+      - name: Action
+        options:
+          - id: kit
+            text: Utilize the Healer's Kit to stabilize them (no check)
+            legal: true
+            why: Using a Healer's Kit stabilizes a creature at 0 HP without a check.
+          - id: help-medicine
+            text: Help action plus a DC 10 Wisdom (Medicine) check to stabilize them
+            legal: true
+            why: That's the other way to stabilize without magic. It can fail, though, unlike the kit.
+          - id: heal-spell
+            text: Cast a healing spell on them
+            legal: false
+            why: You don't have any healing spells.
+      - name: Bonus Action
+        options:
+          - id: none
+            text: Nothing
+            legal: true
+            why: Fine.
+          - id: second-wind-ally
+            text: Use Second Wind on your ally
+            legal: false
+            why: Second Wind only restores your own HP.
+    takeaway: Stabilize with a Healer's Kit (no check) or Help + DC 10 Wisdom (Medicine).
+    refs: [stabilizing, help]
+
+  - id: hp-heal-from-zero
+    status: draft
+    title: Just in time
+    situation: >-
+      You're at 0 HP with 2 failures and 1 success. Your cleric heals you for 4 HP.
+    card:
+      - { label: HP, value: 0 }
+      - { label: Death saves, value: "1 success, 2 failures" }
+    type: single
+    prompt: Where does that leave you?
+    options:
+      - id: four-reset
+        text: 4 HP, conscious, Death Saving Throws reset
+        correct: true
+        why: Any healing brings you back with that many HP, and your successes and failures reset.
+      - id: four-keep
+        text: 4 HP, but you keep the 2 failures in case you drop again
+        correct: false
+        why: Regaining any HP resets your Death Saving Throws.
+      - id: stable
+        text: Stable but still Unconscious
+        correct: false
+        why: Healing wakes you up. "Stable" is what happens without healing.
+    takeaway: Any healing at 0 HP = conscious with that much HP, and death saves reset.
+    refs: [healing, death-saving-throw]

@@ -1,0 +1,66 @@
+# Table Ready — scenarios: Heroic Inspiration
+# Version: 0.1.0 | Updated: 2026-12-05 15:40 EST
+topic: heroic-inspiration
+scenarios:
+  - id: hi-reroll-worse
+    status: draft
+    title: Rerolling a bad save
+    situation: >-
+      You roll a 6 on a saving throw against a poison effect. You spend Heroic Inspiration and
+      reroll, getting a 3.
+    type: single
+    prompt: Which roll do you use?
+    options:
+      - id: three
+        text: The 3
+        correct: true
+        why: You must use the new roll, even if it's worse.
+      - id: six
+        text: The 6, since you can pick the better one
+        correct: false
+        why: Heroic Inspiration is a reroll, not Advantage. You keep the new result.
+    takeaway: Heroic Inspiration = reroll one die, and you must keep the new roll.
+    refs: [heroic-inspiration-rule]
+
+  - id: hi-second
+    status: draft
+    title: Inspired twice
+    situation: >-
+      You already have Heroic Inspiration. The DM awards you Heroic Inspiration again for a great
+      speech. Your friend's character doesn't have it.
+    type: single
+    prompt: What happens to the new one?
+    options:
+      - id: give
+        text: You can give it to your friend's character. Otherwise it's lost.
+        correct: true
+        why: You can only hold one, but you can pass the extra to a player character who doesn't have one.
+      - id: keep-two
+        text: You now have two to use.
+        correct: false
+        why: You can only have one at a time.
+      - id: bank
+        text: It's saved for later.
+        correct: false
+        why: There's no banking. Give it away or lose it.
+    takeaway: You can hold only one. Pass an extra to a PC who doesn't have it.
+    refs: [heroic-inspiration-rule]
+
+  - id: hi-damage-die
+    status: draft
+    title: Rerolling damage
+    situation: >-
+      You hit with a greataxe and roll a 1 on the d12 for damage. You have Heroic Inspiration.
+    type: single
+    prompt: Can you spend it to reroll the damage die?
+    options:
+      - id: yes
+        text: Yes. You can reroll any one die you roll.
+        correct: true
+        why: Heroic Inspiration isn't limited to d20s.
+      - id: no
+        text: No. It only works on d20 Tests.
+        correct: false
+        why: In the 2024 rules, it rerolls any die you roll.
+    takeaway: Heroic Inspiration works on any die, not just the d20.
+    refs: [heroic-inspiration-rule]

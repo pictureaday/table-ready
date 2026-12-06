@@ -1,0 +1,103 @@
+# Table Ready — scenarios: Reading Your Character Sheet
+# Version: 0.1.0 | Updated: 2026-12-06 10:05 EST
+topic: character-sheet-basics
+scenarios:
+  - id: b-sheet-score-vs-mod
+    status: draft
+    title: Score or modifier?
+    situation: >-
+      The DM asks for a Strength check. Your sheet shows Strength 16 with +3 underneath it.
+    card:
+      - { label: Strength, value: "16 (+3)" }
+    type: single
+    prompt: What do you add to the d20?
+    options:
+      - id: plus3
+        text: "+3"
+        correct: true
+        why: You always add the modifier. The score (16) is only used to work out the modifier.
+      - id: plus16
+        text: "+16"
+        correct: false
+        why: The score isn't added to rolls. Adding 16 would make almost everything an automatic success.
+      - id: plus19
+        text: +19 (both)
+        correct: false
+        why: Only the modifier is added.
+    takeaway: Add the modifier (the small number), never the score.
+    refs: [ability-score]
+
+  - id: b-sheet-which-ability
+    status: draft
+    title: Lifting the gate
+    situation: >-
+      A rusty iron gate has fallen across the path. You want to heave it up so your friends can crawl under.
+    type: single
+    prompt: Which ability is that most likely to use?
+    options:
+      - id: str
+        text: Strength
+        correct: true
+        why: Lifting heavy things is raw muscle, which is Strength.
+      - id: dex
+        text: Dexterity
+        correct: false
+        why: Dexterity is agility and balance. Lifting is muscle.
+      - id: cha
+        text: Charisma
+        correct: false
+        why: Charisma is about influencing people. The gate won't be persuaded.
+    takeaway: STR muscle, DEX agility, CON toughness, INT reasoning, WIS awareness, CHA personality.
+    refs: [ability-score]
+
+  - id: b-sheet-ac
+    status: draft
+    title: How hard to hit?
+    situation: >-
+      A goblin attacks you. The DM rolls and says, "That's a 14 total. Does it hit?"
+    card:
+      - { label: Armor Class, value: "14" }
+      - { label: Hit Points, value: "12" }
+      - { label: Speed, value: 30 ft }
+    type: single
+    prompt: Which number on your sheet answers the DM?
+    options:
+      - id: ac-hit
+        text: Your Armor Class. 14 equals your AC of 14, so it hits.
+        correct: true
+        why: Attacks are compared to your Armor Class. Equal or higher hits.
+      - id: ac-miss
+        text: Your Armor Class. 14 has to beat your AC of 14, so it misses.
+        correct: false
+        why: Ties go to the roller. Equaling your AC is enough to hit.
+      - id: hp
+        text: Your Hit Points. 14 is more than 12, so it hits.
+        correct: false
+        why: Hit Points are how much damage you can take. To-hit rolls are compared to Armor Class.
+    takeaway: Attacks are compared to your Armor Class. Equal or higher hits.
+    refs: [armor-class, meet-or-beat]
+
+  - id: b-sheet-speed
+    status: draft
+    title: How far can you go?
+    situation: >-
+      It's your turn. The map uses 5-foot squares, and your Speed is 30 feet.
+    card:
+      - { label: Speed, value: 30 ft }
+    type: single
+    prompt: How many squares can you move?
+    options:
+      - id: six
+        text: "6"
+        correct: true
+        why: 30 feet ÷ 5 feet per square = 6 squares.
+      - id: thirty
+        text: "30"
+        correct: false
+        why: Speed is in feet. Each square is 5 feet.
+      - id: three
+        text: "3"
+        correct: false
+        why: Each square is 5 feet, not 10, so 30 feet is 6 squares.
+    takeaway: Speed ÷ 5 = squares you can move. Speed 30 = 6 squares.
+    refs: [speed]

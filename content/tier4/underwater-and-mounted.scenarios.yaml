@@ -1,0 +1,103 @@
+# Table Ready — scenarios: Underwater and Mounted Combat
+# Version: 0.1.0 | Updated: 2026-12-05 15:55 EST
+topic: underwater-and-mounted
+scenarios:
+  - id: water-weapons
+    status: draft
+    title: Battle in the lagoon
+    situation: >-
+      You're fully underwater fighting a sahuagin. You don't have a Swim Speed. You carry a
+      longsword (slashing) and a spear (piercing).
+    card:
+      - { label: Swim Speed, value: None }
+      - { label: Weapons, value: "Longsword (slashing), spear (piercing)" }
+    type: multi
+    prompt: Which statements are true? Choose all that apply.
+    options:
+      - id: sword-dis
+        text: Longsword attacks have Disadvantage.
+        correct: true
+        why: Without a Swim Speed, melee weapon attacks have Disadvantage unless the weapon deals Piercing damage.
+      - id: spear-normal
+        text: Spear attacks are rolled normally.
+        correct: true
+        why: Piercing weapons avoid the underwater melee penalty.
+      - id: fire-res
+        text: You have Resistance to Fire damage while fully underwater.
+        correct: true
+        why: Creatures fully underwater resist Fire damage.
+      - id: spear-adv
+        text: Spear attacks have Advantage.
+        correct: false
+        why: Piercing weapons are normal, not Advantage.
+    takeaway: Underwater = Disadvantage on non-piercing melee attacks (without a Swim Speed), and Resistance to Fire.
+    refs: [underwater-combat]
+
+  - id: water-ranged
+    status: draft
+    title: Crossbow in the deep
+    situation: >-
+      Underwater, you fire your light crossbow (80/320) at a shark 100 feet away.
+    type: single
+    prompt: What happens?
+    options:
+      - id: miss
+        text: It misses automatically.
+        correct: true
+        why: Underwater, ranged weapon attacks beyond normal range automatically miss.
+      - id: dis
+        text: You roll with Disadvantage.
+        correct: false
+        why: Disadvantage applies within normal range. Beyond it, the shot misses.
+    takeaway: Underwater ranged attacks miss beyond normal range and have Disadvantage within it.
+    refs: [underwater-combat]
+
+  - id: mount-actions
+    status: draft
+    title: The trained warhorse
+    situation: >-
+      You're riding a trained warhorse that you control. On your Initiative, you want the horse to act too.
+    type: multi
+    prompt: Which actions can your controlled warhorse take? Choose all that apply.
+    options:
+      - id: dash
+        text: Dash
+        correct: true
+        why: A controlled mount can Dash, Disengage or Dodge.
+      - id: disengage
+        text: Disengage
+        correct: true
+        why: Allowed.
+      - id: dodge
+        text: Dodge
+        correct: true
+        why: Allowed.
+      - id: attack
+        text: Attack
+        correct: false
+        why: A controlled mount can't take the Attack action.
+    takeaway: A controlled mount can only Dash, Disengage or Dodge, and it acts on your Initiative.
+    refs: [mounted-combat]
+
+  - id: mount-cost
+    status: draft
+    title: Saddle up
+    situation: >-
+      Your Speed is 30 feet. You want to mount a horse standing next to you and then ride it this turn.
+    type: single
+    prompt: How much of your movement does mounting cost?
+    options:
+      - id: fifteen
+        text: 15 feet (half your Speed)
+        correct: true
+        why: Mounting or dismounting costs half your Speed.
+      - id: action
+        text: Your Action
+        correct: false
+        why: It costs movement, not an Action.
+      - id: all
+        text: All of your movement
+        correct: false
+        why: It's half your Speed.
+    takeaway: Mounting or dismounting costs half your Speed, once per turn.
+    refs: [mounted-combat]

@@ -1,0 +1,168 @@
+# Table Ready — scenarios: What You Can Do on Your Turn
+# Version: 0.1.0 | Updated: 2026-12-05 14:50 EST
+topic: your-turn
+scenarios:
+  - id: turn-first-swing
+    status: draft
+    title: First swing
+    situation: >-
+      Initiative is rolled. A bandit stands 20 feet away across open ground. You're a level 1
+      Fighter with a longsword in its sheath and a Speed of 30 feet. Nothing you have grants
+      a Bonus Action.
+    card:
+      - { label: Class, value: "Fighter, level 1" }
+      - { label: Speed, value: 30 ft }
+      - { label: Weapon, value: Longsword (sheathed) }
+    type: turn
+    prompt: Build your turn.
+    slots:
+      - name: Movement
+        options:
+          - id: move-20
+            text: Move 20 feet to the bandit
+            legal: true
+            why: 20 feet is within your 30-foot Speed.
+          - id: move-50
+            text: Move 50 feet to flank behind it
+            legal: false
+            why: 50 feet is more than your Speed. You'd need to Dash, which uses your Action.
+      - name: Action
+        options:
+          - id: attack-draw
+            text: Attack, drawing your longsword as part of the attack
+            legal: true
+            why: You can draw one weapon as part of each attack you make with the Attack action.
+          - id: attack-twice
+            text: Attack twice
+            legal: false
+            why: Two attacks per Attack action requires Extra Attack, which Fighters get at level 5.
+      - name: Bonus Action
+        options:
+          - id: bonus-none
+            text: Nothing
+            legal: true
+            why: You only have a Bonus Action if something grants one.
+          - id: bonus-attack
+            text: Make another attack
+            legal: false
+            why: Nothing gives you a Bonus Action attack here. Two-Weapon Fighting needs two Light weapons.
+    takeaway: Move up to your Speed, take one Action, and only use a Bonus Action if something grants one.
+    refs: [turn, bonus-action, attack-action]
+
+  - id: turn-reaction-spent
+    status: draft
+    title: One reaction per round
+    situation: >-
+      On the goblin's turn, it ran past you and you used your Reaction to make an Opportunity
+      Attack. Now, on the hobgoblin's turn later in the same round, it also leaves your reach.
+      Your turn hasn't come around yet.
+    card:
+      - { label: Reaction, value: Used this round }
+    type: single
+    prompt: Can you make an Opportunity Attack against the hobgoblin?
+    options:
+      - id: no
+        text: No. Your Reaction comes back at the start of your next turn.
+        correct: true
+        why: You get one Reaction per round, and it resets when your turn starts.
+      - id: yes-each-creature
+        text: Yes. You get one Reaction per enemy turn.
+        correct: false
+        why: It's one Reaction per round, not one per turn.
+      - id: yes-disadvantage
+        text: Yes, but with Disadvantage.
+        correct: false
+        why: There's no "second Reaction at Disadvantage" rule. Once it's used, it's gone until your turn starts.
+    takeaway: One Reaction per round. It comes back at the start of your turn.
+    refs: [reaction]
+
+  - id: turn-bonus-dash
+    status: draft
+    title: Running for the door
+    situation: >-
+      You're a Cleric with no feature that mentions Dash. You want to use your Action to attack
+      and then use your Bonus Action to Dash toward the exit.
+    card:
+      - { label: Features, value: None that grant a Bonus Action Dash }
+    type: single
+    prompt: Is that allowed?
+    options:
+      - id: no-feature
+        text: No. You can only take a Bonus Action that something specifically grants.
+        correct: true
+        why: Dash is an Action. You'd need a feature (like a Rogue's Cunning Action) to Dash as a Bonus Action.
+      - id: yes-anyone
+        text: Yes. Anyone can Dash as a Bonus Action.
+        correct: false
+        why: Bonus Actions only exist when a feature, spell or item grants one.
+      - id: swap
+        text: Only if you give up your Action to get a second Bonus Action.
+        correct: false
+        why: You can't trade your Action for a Bonus Action.
+    takeaway: Bonus Actions come only from features, spells and items that say "Bonus Action."
+    refs: [bonus-action, dash]
+
+  - id: turn-split-move
+    status: draft
+    title: Pop out, shoot, hide again
+    situation: >-
+      You're behind a stone pillar with a shortbow. An ogre is 60 feet away. Stepping 10 feet
+      left gets you a clear shot. Your Speed is 30 feet.
+    card:
+      - { label: Speed, value: 30 ft }
+      - { label: Weapon, value: Shortbow (80/320 ft) }
+    type: turn
+    prompt: Build your turn.
+    slots:
+      - name: Movement
+        options:
+          - id: out-back
+            text: Move 10 ft out, shoot, then move 10 ft back behind the pillar
+            legal: true
+            why: You can split movement around your action. 20 feet total is within your Speed.
+          - id: out-far
+            text: Move 10 ft out, shoot, then move 25 ft to the next pillar
+            legal: false
+            why: That's 35 feet total, more than your 30-foot Speed.
+          - id: no-split
+            text: You must finish moving before you attack, so you can't step back afterward
+            legal: false
+            why: That's not a rule. Movement can come before, after or around your action.
+      - name: Action
+        options:
+          - id: shoot
+            text: Attack with the shortbow
+            legal: true
+            why: 60 feet is inside the bow's normal range of 80 feet.
+          - id: shoot-long
+            text: Attack with Disadvantage because of range
+            legal: false
+            why: Disadvantage only applies beyond normal range (80 feet). The ogre is 60 feet away.
+    takeaway: You can break up your movement before, between and after your action.
+    refs: [movement, turn]
+
+  - id: turn-second-object
+    status: draft
+    title: Door and potion
+    situation: >-
+      On your turn you push open a heavy door, using your free object interaction. A potion
+      lies on the floor just inside. You also want to pick it up this turn.
+    card:
+      - { label: Object interaction, value: Used (door) }
+    type: single
+    prompt: What does picking up the potion cost?
+    options:
+      - id: utilize
+        text: Your Action (Utilize)
+        correct: true
+        why: Your first object interaction each turn is free. A second one needs the Utilize action.
+      - id: free
+        text: Nothing. Object interactions are unlimited.
+        correct: false
+        why: Only one is free per turn.
+      - id: bonus
+        text: Your Bonus Action
+        correct: false
+        why: Object interactions don't use a Bonus Action unless a feature says so.
+    takeaway: One free object interaction per turn. Another needs the Utilize action.
+    refs: [object-interaction, utilize]

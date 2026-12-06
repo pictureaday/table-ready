@@ -1,0 +1,70 @@
+# Table Ready — scenarios: Fighting with Two Weapons
+# Version: 0.1.0 | Updated: 2026-12-05 15:40 EST
+topic: two-weapon-fighting
+scenarios:
+  - id: twf-basic
+    status: draft
+    title: Shortsword and dagger
+    situation: >-
+      You're a level 1 Rogue with a shortsword in one hand and a dagger in the other (both Light).
+      Dexterity +3. You don't have the Two-Weapon Fighting fighting style or Weapon Mastery with
+      these weapons.
+    card:
+      - { label: Weapons, value: Shortsword + dagger (both Light) }
+      - { label: Dexterity, value: "+3" }
+    type: turn
+    prompt: Build your turn.
+    slots:
+      - name: Action
+        options:
+          - id: attack
+            text: Attack with the shortsword
+            legal: true
+            why: An attack with a Light weapon as part of the Attack action sets up the extra attack.
+          - id: magic
+            text: Cast a cantrip (Magic action)
+            legal: true
+            why: Legal on its own, but it doesn't enable the Light weapon extra attack.
+      - name: Bonus Action
+        options:
+          - id: dagger-nomod
+            text: Attack with the dagger, adding no Dexterity to its damage
+            legal: true
+            why: The Light extra attack doesn't add your ability modifier to damage without the fighting style.
+          - id: dagger-mod
+            text: Attack with the dagger, adding +3 Dexterity to its damage
+            legal: false
+            why: You need the Two-Weapon Fighting fighting style to add the modifier to the extra attack's damage.
+          - id: none
+            text: Nothing
+            legal: true
+            why: Fine.
+    conflicts:
+      - options: [magic, dagger-nomod]
+        why: The Light extra attack needs you to have taken the Attack action with a Light weapon.
+    takeaway: Attack with a Light weapon, then a Bonus Action attack with another Light weapon (no ability modifier to damage).
+    refs: [two-weapon-fighting]
+
+  - id: twf-longsword
+    status: draft
+    title: Longsword and dagger
+    situation: >-
+      You hold a longsword in one hand and a dagger in the other. You attack with the longsword
+      using the Attack action.
+    type: single
+    prompt: Can you use your Bonus Action to attack with the dagger?
+    options:
+      - id: no
+        text: No. The longsword isn't a Light weapon.
+        correct: true
+        why: The extra attack only happens when you attack with a Light weapon and then use a different Light weapon.
+      - id: yes
+        text: Yes. Any one-handed weapon works.
+        correct: false
+        why: Only Light weapons trigger the extra attack.
+      - id: yes-dis
+        text: Yes, with Disadvantage
+        correct: false
+        why: There's no Disadvantage version. It doesn't work.
+    takeaway: Both weapons need the Light property.
+    refs: [two-weapon-fighting]

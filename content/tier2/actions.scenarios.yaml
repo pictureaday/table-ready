@@ -1,0 +1,143 @@
+# Table Ready — scenarios: The Actions
+# Version: 0.1.0 | Updated: 2026-12-05 14:55 EST
+topic: actions
+scenarios:
+  - id: act-disengage
+    status: draft
+    title: Surrounded wizard
+    situation: >-
+      Two orcs stand right next to you. You're a wizard with 8 HP, and your party's fighter is
+      30 feet away. You want to get to the fighter without giving the orcs a free swing.
+    card:
+      - { label: HP, value: 8 }
+      - { label: Speed, value: 30 ft }
+      - { label: Adjacent enemies, value: 2 orcs }
+    type: single
+    prompt: Which action gets you there safely?
+    options:
+      - id: disengage
+        text: Disengage, then move 30 feet
+        correct: true
+        why: Disengage stops your movement from provoking Opportunity Attacks for the rest of the turn.
+      - id: dash
+        text: Dash, then move 60 feet
+        correct: false
+        why: Dash gives you more distance, but leaving the orcs' reach still provokes Opportunity Attacks.
+      - id: dodge
+        text: Dodge, then move 30 feet
+        correct: false
+        why: Dodge gives the orcs Disadvantage, but they still get their Opportunity Attacks.
+    takeaway: Disengage = move away without provoking Opportunity Attacks.
+    refs: [disengage, opportunity-attack]
+
+  - id: act-help-attack
+    status: draft
+    title: Setting up the rogue
+    situation: >-
+      You're standing next to an ogre. Your rogue ally, 20 feet away, acts right after you and
+      wants to shoot it. You use the Help action on the ogre.
+    card:
+      - { label: Distance to ogre, value: 5 ft }
+    type: single
+    prompt: What does your Help do?
+    options:
+      - id: adv-next
+        text: The next attack roll an ally makes against the ogre before your next turn has Advantage.
+        correct: true
+        why: Helping with an attack works against an enemy within 5 feet of you. The ally can be anywhere.
+      - id: adv-all
+        text: All your allies' attacks against the ogre have Advantage until your next turn.
+        correct: false
+        why: It only applies to the next attack roll made by one ally.
+      - id: need-adjacent-ally
+        text: Nothing, because the rogue must also be next to the ogre.
+        correct: false
+        why: Only you need to be within 5 feet of the enemy. The ally can attack from range.
+    takeaway: Help (attack) gives one ally's next attack Advantage against an enemy within 5 feet of you.
+    refs: [help]
+
+  - id: act-ready-extra-attack
+    status: draft
+    title: Waiting at the door
+    situation: >-
+      You're a level 5 Fighter with Extra Attack. You can't see the cultist behind the door, so
+      you take the Ready action: "When the cultist steps through the door, I attack."
+      On the cultist's turn, it steps through.
+    card:
+      - { label: Level, value: 5 (Extra Attack) }
+      - { label: Readied, value: Attack when the cultist steps through }
+    type: single
+    prompt: What happens?
+    options:
+      - id: reaction-one
+        text: You use your Reaction to make one attack.
+        correct: true
+        why: Readied actions use your Reaction, and Extra Attack only applies when you take the Attack action on your own turn.
+      - id: reaction-two
+        text: You use your Reaction to make two attacks (Extra Attack).
+        correct: false
+        why: Extra Attack only works on your own turn. A Readied attack is a single attack.
+      - id: no-reaction
+        text: You attack twice without using your Reaction, since you already spent your Action.
+        correct: false
+        why: Your Action was spent setting up the Ready. Releasing it costs your Reaction.
+    takeaway: A Readied action uses your Reaction, and a Readied attack is just one attack.
+    refs: [ready, extra-attack, reaction]
+
+  - id: act-hide-where
+    status: draft
+    title: Where can you hide?
+    situation: >-
+      Bandits are hunting you in a moonlit ruin. You want to take the Hide action. The bandits
+      don't have Darkvision.
+    type: multi
+    prompt: From which of these spots can you attempt to Hide? Choose all that apply.
+    options:
+      - id: behind-wall
+        text: Behind a solid wall, completely out of sight
+        correct: true
+        why: Total Cover and out of every enemy's line of sight. You can attempt it.
+      - id: dark-room
+        text: In a pitch-black side chamber the bandits can't see into
+        correct: true
+        why: Darkness is Heavily Obscured, and they can't see you there.
+      - id: behind-ally
+        text: Behind your ally, the half-orc fighter
+        correct: false
+        why: Creatures only give Half Cover. That's not enough to hide.
+      - id: dim-light
+        text: In dim moonlight in the open courtyard
+        correct: false
+        why: Dim light is only Lightly Obscured. You need Heavily Obscured or Three-Quarters/Total Cover.
+      - id: low-wall
+        text: Crouched behind a waist-high wall while a bandit watches you
+        correct: false
+        why: You must be out of every enemy's line of sight. If someone can see you, you can't hide.
+    takeaway: To Hide you need Heavy Obscurement or Three-Quarters/Total Cover, and no enemy can see you.
+    refs: [hide, cover, obscured]
+
+  - id: act-dodge-unseen
+    status: draft
+    title: Dodging the unseen archer
+    situation: >-
+      Last turn you took the Dodge action. Now two enemies attack you: an orc right next to you,
+      and an archer hidden in a dark alcove that you can't see.
+    card:
+      - { label: Active, value: Dodge (until start of your next turn) }
+    type: single
+    prompt: How does Dodge affect these attacks?
+    options:
+      - id: orc-only
+        text: The orc's attack has Disadvantage. The archer's doesn't.
+        correct: true
+        why: Dodge only imposes Disadvantage on attackers you can see.
+      - id: both
+        text: Both attacks have Disadvantage.
+        correct: false
+        why: Dodge needs you to see the attacker. The hidden archer gets no penalty from it.
+      - id: neither
+        text: Neither. Dodge only helps against Dexterity saving throws.
+        correct: false
+        why: Dodge also gives attackers you can see Disadvantage.
+    takeaway: Dodge only imposes Disadvantage on attackers you can see. You lose it if Incapacitated or your Speed is 0.
+    refs: [dodge]

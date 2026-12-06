@@ -1,0 +1,96 @@
+# Table Ready — scenarios: Travel, Carrying and Crafting
+# Version: 0.1.0 | Updated: 2026-12-05 16:00 EST
+topic: exploration-extras
+scenarios:
+  - id: travel-pace
+    status: draft
+    title: Racing to the village
+    situation: >-
+      Your party travels at a fast pace to reach a village under threat. Orc scouts are watching
+      the road.
+    type: single
+    prompt: What's the drawback of the fast pace?
+    options:
+      - id: perception
+        text: Disadvantage on Wisdom (Perception or Survival) checks
+        correct: true
+        why: At a fast pace you're less likely to notice threats or keep your bearings.
+      - id: exhaustion
+        text: Automatic Exhaustion
+        correct: false
+        why: Exhaustion comes from a forced march (more than 8 hours), not from the pace.
+      - id: stealth-adv
+        text: None. A fast pace has no drawback.
+        correct: false
+        why: The fast pace gives Disadvantage on Perception and Survival.
+    takeaway: "Fast: Disadvantage on Perception/Survival. Normal: Disadvantage on Stealth. Slow: Advantage on Perception/Survival."
+    refs: [travel-pace]
+
+  - id: travel-forced-march
+    status: draft
+    title: Pushing on
+    situation: >-
+      Your party travels for 10 hours today.
+    type: single
+    prompt: What saving throw do you make for the 10th hour?
+    options:
+      - id: dc12
+        text: Constitution, DC 12
+        correct: true
+        why: DC 10 + 1 per hour past 8. The 10th hour is 2 past 8, so DC 12.
+      - id: dc10
+        text: Constitution, DC 10
+        correct: false
+        why: The DC goes up by 1 for each hour past 8.
+      - id: none
+        text: None. Saves only start after 12 hours.
+        correct: false
+        why: They start after 8 hours.
+    takeaway: Forced march = Con save each hour past 8, DC 10 + 1 per extra hour. Failure = 1 Exhaustion level.
+    refs: [travel-pace, exhaustion]
+
+  - id: carry-capacity
+    status: draft
+    title: Hauling treasure
+    situation: >-
+      Your Medium character has Strength 12.
+    type: single
+    prompt: What's your carrying capacity?
+    options:
+      - id: oneeighty
+        text: 180 pounds
+        correct: true
+        why: Strength score × 15 = 12 × 15 = 180.
+      - id: threesixty
+        text: 360 pounds
+        correct: false
+        why: That's your push, drag or lift limit (× 30).
+      - id: sixty
+        text: 60 pounds
+        correct: false
+        why: It's Strength score × 15, not × 5.
+    takeaway: Carrying capacity = Strength × 15 pounds. Push/drag/lift = Strength × 30 pounds.
+    refs: [carrying]
+
+  - id: craft-time
+    status: draft
+    title: Forging a longsword
+    situation: >-
+      You're proficient with Smith's Tools and want to craft a longsword (price 15 GP) by yourself.
+    type: single
+    prompt: What do you need?
+    options:
+      - id: correct
+        text: 7 GP 5 SP of raw materials and 2 days of work
+        correct: true
+        why: Materials cost half the price. Each day of work covers 10 GP of price, so a 15 GP item takes 2 days.
+      - id: full-price
+        text: 15 GP of materials and 1 day of work
+        correct: false
+        why: Materials cost half the item's price.
+      - id: no-time
+        text: 7 GP 5 SP of materials. Crafting is instant.
+        correct: false
+        why: Crafting takes a day of work per 10 GP of price.
+    takeaway: Crafting = half price in materials, 1 day per 10 GP, plus tool proficiency.
+    refs: [crafting]

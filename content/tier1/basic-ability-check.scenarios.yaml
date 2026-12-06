@@ -1,0 +1,114 @@
+# Table Ready — scenarios: Your First Ability Check
+# Version: 0.1.0 | Updated: 2026-12-06 10:05 EST
+topic: basic-ability-check
+scenarios:
+  - id: b-check-climb
+    status: draft
+    title: Climbing the wall
+    situation: >-
+      You want to climb a crumbling stone wall. The DM says, "Make a Strength (Athletics) check."
+      You roll the d20 and it shows 9.
+    card:
+      - { label: Strength, value: "14 (+2)" }
+      - { label: Athletics, value: "+4" }
+      - { label: d20 roll, value: "9" }
+    type: single
+    prompt: What total do you tell the DM?
+    options:
+      - id: thirteen
+        text: "13"
+        correct: true
+        why: The DM asked for Athletics, so add your Athletics bonus. 9 + 4 = 13.
+      - id: eleven
+        text: "11"
+        correct: false
+        why: Athletics is listed on your sheet, so use that +4 bonus instead of the plain Strength +2.
+      - id: twentythree
+        text: "23"
+        correct: false
+        why: Add the bonus (+4), not the Strength score (14).
+      - id: nine
+        text: "9"
+        correct: false
+        why: Always add your bonus to the d20.
+    takeaway: Roll a d20 and add the bonus for the skill the DM names.
+    refs: [ability-check, meet-or-beat]
+
+  - id: b-check-tie
+    status: draft
+    title: Just enough?
+    situation: >-
+      You try to spot a hidden door. Your Perception check total is 15. The DM secretly set the DC at 15.
+    card:
+      - { label: Your total, value: "15" }
+      - { label: DC, value: "15" }
+    type: single
+    prompt: What happens?
+    options:
+      - id: success
+        text: You succeed and spot the door
+        correct: true
+        why: Equal to the DC is a success. Ties go to the roller.
+      - id: fail
+        text: You fail, because you needed to beat 15
+        correct: false
+        why: You only need to equal the DC. 15 against DC 15 succeeds.
+      - id: reroll
+        text: It's a tie, so you roll again
+        correct: false
+        why: There are no rerolls for ties. Meeting the DC is a success.
+    takeaway: Meet or beat the DC and you succeed.
+    refs: [difficulty-class, meet-or-beat]
+
+  - id: b-check-no-skill
+    status: draft
+    title: No skill listed
+    situation: >-
+      You try to hold a heavy portcullis open. The DM says, "Make a Strength check." It isn't one of
+      your skills, so there's no special bonus for it on your sheet.
+    card:
+      - { label: Strength, value: "16 (+3)" }
+    type: single
+    prompt: What do you add to the d20?
+    options:
+      - id: str-mod
+        text: Your Strength modifier, +3
+        correct: true
+        why: For a plain ability check, add that ability's modifier.
+      - id: nothing
+        text: Nothing, because you don't have the skill
+        correct: false
+        why: You always get to add your ability modifier, even without a matching skill.
+      - id: score
+        text: Your Strength score, 16
+        correct: false
+        why: Add the modifier (+3), not the score.
+    takeaway: No skill named? Add the ability modifier for the ability the DM named.
+    refs: [ability-check, ability-score]
+
+  - id: b-check-tell-total
+    status: draft
+    title: Talking your way in
+    situation: >-
+      You try to convince a guard that you're expected at the castle. The DM asks for a Charisma
+      (Persuasion) check. You roll a 12 and your Persuasion is +5. The DM hasn't said the DC.
+    card:
+      - { label: Persuasion, value: "+5" }
+      - { label: d20 roll, value: "12" }
+    type: single
+    prompt: What do you do next?
+    options:
+      - id: say-17
+        text: Say "17" and wait for the DM to describe what happens
+        correct: true
+        why: Give your total. The DM compares it to the DC, which the DM often keeps secret.
+      - id: ask-dc
+        text: Refuse to roll until the DM tells you the DC
+        correct: false
+        why: The DM doesn't have to share the DC. Roll and give your total.
+      - id: decide
+        text: Decide for yourself that 17 is a success and walk in
+        correct: false
+        why: The DM decides the result. You describe what you try, and the DM says what happens.
+    takeaway: Give the DM your total. The DM knows the DC and tells you what happens.
+    refs: [ability-check, difficulty-class]

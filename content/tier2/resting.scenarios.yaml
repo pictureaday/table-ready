@@ -1,0 +1,106 @@
+# Table Ready — scenarios: Short and Long Rests
+# Version: 0.1.0 | Updated: 2026-12-05 15:00 EST
+topic: resting
+scenarios:
+  - id: rest-hit-dice
+    status: draft
+    title: Catching your breath
+    situation: >-
+      Your level 3 Fighter takes a Short Rest. You have d10 Hit Point Dice and a Constitution
+      modifier of +2. You spend two dice and roll a 4 and a 7.
+    card:
+      - { label: Hit Point Dice, value: 3d10 available }
+      - { label: Con modifier, value: "+2" }
+    type: single
+    prompt: How many HP do you regain?
+    options:
+      - id: fifteen
+        text: "15"
+        correct: true
+        why: Each die adds your Con modifier. (4 + 2) + (7 + 2) = 15.
+      - id: thirteen
+        text: "13"
+        correct: false
+        why: The Con modifier is added to each die, not once overall.
+      - id: eleven
+        text: "11"
+        correct: false
+        why: Don't forget the Con modifier on each die.
+    takeaway: Short Rest healing = each Hit Point Die rolled + Con modifier.
+    refs: [short-rest, hit-point-dice]
+
+  - id: rest-interrupted
+    status: draft
+    title: Ambush at the campsite
+    situation: >-
+      Two hours into your Long Rest, wolves attack and everyone rolls Initiative. You drive them
+      off quickly.
+    type: single
+    prompt: What do you get from those two hours, and what now?
+    options:
+      - id: short-resume
+        text: The benefits of a Short Rest. You can resume the Long Rest, adding 1 extra hour.
+        correct: true
+        why: An interrupted Long Rest of at least 1 hour gives Short Rest benefits, and resuming costs 1 extra hour per interruption.
+      - id: nothing
+        text: Nothing. You have to start the full 8 hours over.
+        correct: false
+        why: After at least 1 hour you get Short Rest benefits, and you can resume instead of restarting.
+      - id: full
+        text: A full Long Rest, since you'd rested 2 hours
+        correct: false
+        why: Rolling Initiative stops a Long Rest. You don't get its full benefits early.
+    takeaway: Long Rest interrupted after 1+ hour = Short Rest benefits. Resuming costs +1 hour.
+    refs: [long-rest]
+
+  - id: rest-long-benefits
+    status: draft
+    title: Dawn breaks
+    situation: >-
+      You finish a full Long Rest. You were at 9/30 HP, had spent 3 of your 4 Hit Point Dice,
+      and had 2 levels of Exhaustion.
+    card:
+      - { label: HP, value: 9 / 30 }
+      - { label: Hit Point Dice, value: 1 / 4 left }
+      - { label: Exhaustion, value: 2 }
+    type: single
+    prompt: Where are you after the rest?
+    options:
+      - id: correct
+        text: 30 HP, 4 Hit Point Dice, Exhaustion 1
+        correct: true
+        why: A Long Rest restores all HP and all spent Hit Point Dice, and removes one Exhaustion level.
+      - id: half-dice
+        text: 30 HP, 3 Hit Point Dice, Exhaustion 1
+        correct: false
+        why: In the 2024 rules you regain all spent Hit Point Dice, not half.
+      - id: all-exhaustion
+        text: 30 HP, 4 Hit Point Dice, Exhaustion 0
+        correct: false
+        why: A Long Rest only removes one level of Exhaustion.
+    takeaway: Long Rest = full HP, all Hit Point Dice back, and Exhaustion −1.
+    refs: [long-rest, exhaustion]
+
+  - id: rest-cantrip
+    status: draft
+    title: A little light reading
+    situation: >-
+      During a Short Rest, your wizard casts a cantrip to make light so the party can read a map.
+      Later in the same rest, the cleric casts a 1st-level spell to identify a ring.
+    type: single
+    prompt: Which of these interrupts the Short Rest?
+    options:
+      - id: leveled
+        text: Only the 1st-level spell
+        correct: true
+        why: Casting a spell other than a cantrip interrupts a rest. Cantrips don't.
+      - id: both
+        text: Both spells
+        correct: false
+        why: Cantrips are fine during a rest.
+      - id: neither
+        text: Neither
+        correct: false
+        why: Casting a spell other than a cantrip interrupts a Short Rest.
+    takeaway: Cantrips don't interrupt rests. Spells with a slot, damage or Initiative do.
+    refs: [short-rest]

@@ -1,0 +1,119 @@
+# Table Ready — scenarios: Movement and Opportunity Attacks
+# Version: 0.1.0 | Updated: 2026-12-05 15:20 EST
+topic: movement-and-opportunity-attacks
+scenarios:
+  - id: oa-what-provokes
+    status: draft
+    title: Leaving the orc's reach
+    situation: >-
+      An orc with a greataxe (5-foot reach) stands next to you. It has its Reaction available.
+    type: multi
+    prompt: Which of these would let the orc make an Opportunity Attack against you? Choose all that apply.
+    options:
+      - id: walk
+        text: You walk 20 feet away.
+        correct: true
+        why: Leaving its reach with your own movement provokes.
+      - id: disengage
+        text: You take the Disengage action, then walk 20 feet away.
+        correct: false
+        why: Disengage stops your movement from provoking for the rest of the turn.
+      - id: shoved
+        text: Your ally Shoves you 5 feet away from the orc.
+        correct: false
+        why: Being moved by someone else doesn't provoke.
+      - id: teleport
+        text: You teleport 30 feet away with a spell.
+        correct: false
+        why: Teleporting doesn't provoke Opportunity Attacks.
+      - id: circle
+        text: You walk around the orc, staying within 5 feet of it the whole time.
+        correct: false
+        why: Moving within its reach doesn't provoke. Only leaving its reach does.
+    takeaway: Only leaving a creature's reach with your own movement, action or Reaction provokes, and Disengage stops it.
+    refs: [opportunity-attack, disengage]
+
+  - id: move-rubble
+    status: draft
+    title: Through the rubble
+    situation: >-
+      A cultist is 20 feet away. The first 10 feet between you is collapsed rubble (Difficult
+      Terrain), and the last 10 feet is clear floor. Your Speed is 30 feet.
+    card:
+      - { label: Speed, value: 30 ft }
+      - { label: Terrain, value: "10 ft rubble, then 10 ft clear" }
+    type: turn
+    prompt: Build your turn.
+    slots:
+      - name: Movement
+        options:
+          - id: reach
+            text: Cross the rubble and the clear floor to reach the cultist
+            legal: true
+            why: 10 feet of rubble costs 20 feet, plus 10 feet of clear floor, for 30 feet total. Exactly your Speed.
+          - id: past
+            text: Cross the rubble and continue 15 feet past it to flank
+            legal: false
+            why: That's 20 + 15 = 35 feet, more than your Speed.
+      - name: Action
+        options:
+          - id: attack
+            text: Attack the cultist
+            legal: true
+            why: You got there with your movement, so your Action is free to attack.
+          - id: dash-attack
+            text: Dash, then Attack
+            legal: false
+            why: Dash and Attack are both Actions. You only get one.
+    takeaway: Difficult Terrain costs 1 extra foot for every foot you move.
+    refs: [difficult-terrain]
+
+  - id: move-climb
+    status: draft
+    title: The tower wall
+    situation: >-
+      You want to climb a 15-foot wall. You don't have a Climb Speed. Your Speed is 30 feet and
+      the DM says no check is needed.
+    card:
+      - { label: Speed, value: 30 ft }
+      - { label: Climb Speed, value: None }
+    type: single
+    prompt: How much movement does the climb cost?
+    options:
+      - id: thirty
+        text: 30 feet. You reach the top with no movement left.
+        correct: true
+        why: Without a Climb Speed, each foot of climbing costs 1 extra foot. 15 × 2 = 30.
+      - id: fifteen
+        text: 15 feet
+        correct: false
+        why: Climbing costs double without a Climb Speed.
+      - id: action
+        text: Your whole Action
+        correct: false
+        why: Climbing uses movement, not your Action, though the DM may call for a check.
+    takeaway: Climbing, swimming and crawling cost double without a matching Speed.
+    refs: [climbing-swimming]
+
+  - id: move-through-ally
+    status: draft
+    title: Past the shield wall
+    situation: >-
+      Your ally (Medium, like you) is in the doorway between you and the goblin you want to attack.
+    type: single
+    prompt: Can you move through your ally's space?
+    options:
+      - id: yes-difficult
+        text: Yes, but their space is Difficult Terrain, and you can't stop there.
+        correct: true
+        why: You can move through an ally's space. It costs extra, and you can't end your move in it.
+      - id: yes-free
+        text: Yes, at no extra cost
+        correct: false
+        why: Another creature's space counts as Difficult Terrain.
+      - id: no
+        text: No. Creatures always block movement.
+        correct: false
+        why: Allies don't block you. Hostile creatures do, unless they're two sizes different, Tiny or Incapacitated.
+    takeaway: You can pass through an ally's space (Difficult Terrain) but can't end your move there.
+    refs: [moving-around-creatures]

@@ -1,0 +1,104 @@
+# Table Ready — scenarios: Taking Damage
+# Version: 0.1.0 | Updated: 2026-12-06 10:05 EST
+topic: basic-taking-damage
+scenarios:
+  - id: b-dmg-subtract
+    status: draft
+    title: Ouch
+    situation: >-
+      A wolf bites you. The DM says, "You take 6 damage."
+    card:
+      - { label: Hit Point maximum, value: "13" }
+      - { label: Current Hit Points, value: "11" }
+    type: single
+    prompt: What are your Hit Points now?
+    options:
+      - id: five
+        text: "5"
+        correct: true
+        why: Subtract the damage from your current Hit Points. 11 − 6 = 5.
+      - id: seven
+        text: "7"
+        correct: false
+        why: Subtract from your current Hit Points (11), not your maximum (13).
+      - id: seventeen
+        text: "17"
+        correct: false
+        why: Damage lowers Hit Points. Healing raises them.
+    takeaway: Damage comes off your current Hit Points.
+    refs: [hit-points]
+
+  - id: b-dmg-heal-cap
+    status: draft
+    title: A welcome potion
+    situation: >-
+      After the fight you drink a healing potion and the DM says it heals you for 7.
+    card:
+      - { label: Hit Point maximum, value: "13" }
+      - { label: Current Hit Points, value: "9" }
+    type: single
+    prompt: What are your Hit Points now?
+    options:
+      - id: thirteen
+        text: "13"
+        correct: true
+        why: Healing can't take you above your maximum. 9 + 7 would be 16, so you stop at 13.
+      - id: sixteen
+        text: "16"
+        correct: false
+        why: You can't go above your Hit Point maximum.
+      - id: two
+        text: "2"
+        correct: false
+        why: Healing adds Hit Points. It doesn't subtract them.
+    takeaway: Healing adds Hit Points, up to your maximum and no higher.
+    refs: [hit-points, healing]
+
+  - id: b-dmg-zero
+    status: draft
+    title: A big hit
+    situation: >-
+      You're badly hurt. An ogre hits you with its club for 10 damage.
+    card:
+      - { label: Hit Point maximum, value: "12" }
+      - { label: Current Hit Points, value: "3" }
+    type: single
+    prompt: What happens to you?
+    options:
+      - id: zero-unconscious
+        text: You drop to 0 Hit Points and fall unconscious
+        correct: true
+        why: Hit Points stop at 0. At 0 you fall unconscious until you're healed or recover.
+      - id: negative
+        text: You're at −7 Hit Points but still standing
+        correct: false
+        why: Hit Points can't go below 0, and at 0 you fall unconscious.
+      - id: one
+        text: You stay at 1 Hit Point because you're a hero
+        correct: false
+        why: There's no automatic 1 Hit Point. You drop to 0 and fall unconscious.
+    takeaway: At 0 Hit Points you fall unconscious. Hit Points never go below 0.
+    refs: [hit-points]
+
+  - id: b-dmg-whose-hp
+    status: draft
+    title: Keeping track
+    situation: >-
+      You hit a goblin for 7 damage.
+    type: single
+    prompt: Whose job is it to track the goblin's Hit Points?
+    options:
+      - id: dm
+        text: The DM's
+        correct: true
+        why: The DM tracks the monsters' Hit Points and tells you when one goes down.
+      - id: me
+        text: Yours
+        correct: false
+        why: You track your own Hit Points. The DM tracks the monsters'.
+      - id: nobody
+        text: Nobody. Every hit defeats a monster.
+        correct: false
+        why: Monsters have Hit Points too. Tough ones take several hits.
+    takeaway: You track your Hit Points. The DM tracks the monsters'.
+    refs: [hit-points, dungeon-master]
